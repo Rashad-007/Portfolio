@@ -6,9 +6,11 @@
   <meta name="google-site-verification" content="NsSNLHqqx9WzMVt_Y7NGK7zXjLEJX7FHuGe7LIuwb3U" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Rashad | AI &amp; Data Science Student | Developer</title>
-  <meta name="description" content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
+  <meta name="description"
+    content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
   <meta name="author" content="Mohamed Rashad">
-  <meta name="keywords" content="Mohamed Rashad, AI and Data Science, Machine Learning, Portfolio, Student Developer, AeroSim, SPIS, Software Engineer, Chennai, Crescent Institute, Python, C, React">
+  <meta name="keywords"
+    content="Mohamed Rashad, AI and Data Science, Machine Learning, Portfolio, Student Developer, AeroSim, SPIS, Software Engineer, Chennai, Crescent Institute, Python, C, React">
   <link rel="canonical" href="https://portfolio-rashad.netlify.app/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -19,7 +21,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohamed Rashad Portfolio">
   <meta property="og:title" content="Mohamed Rashad | AI &amp; Data Science Student | Developer">
-  <meta property="og:description" content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
+  <meta property="og:description"
+    content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
   <meta property="og:url" content="https://portfolio-rashad.netlify.app/">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://portfolio-rashad.netlify.app/assets/projects/aerosim-hero.png">
@@ -27,7 +30,8 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mohamed Rashad | AI &amp; Data Science Student | Developer">
-  <meta name="twitter:description" content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
+  <meta name="twitter:description"
+    content="Mohamed Rashad — AI &amp; Data Science student at Crescent Institute, Chennai. Building intelligent solutions, machine learning models, and full-stack software.">
   <meta name="twitter:url" content="https://portfolio-rashad.netlify.app/">
   <meta name="twitter:image" content="https://portfolio-rashad.netlify.app/assets/projects/aerosim-hero.png">
 
@@ -118,24 +122,24 @@
 
   <style>
     :root {
-      --bg: #0B1026;
-      --bg-subtle: #0E152E;
-      --bg-panel: #111A30;
-      --bg-panel-elevated: #17223D;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-highlight: rgba(255, 255, 255, 0.18);
-      --text: #F1F5F9;
-      --text-secondary: #A3AEC2;
-      --muted: #7B89A4;
-      --accent: #B8F01E;
-      --accent-hover: #CBFB3D;
-      --accent-muted: #849D26;
-      --accent-dim: rgba(184, 240, 30, 0.12);
-      --accent-glow: rgba(184, 240, 30, 0.28);
-      --accent-sky: #BCD4F2;
-      --accent-cyan: #60A5FA;
-      --badge-bg: rgba(184, 240, 30, 0.08);
-      --badge-border: rgba(184, 240, 30, 0.28);
+      --bg: #101113;
+      --bg-subtle: #141619;
+      --bg-panel: #181A1D;
+      --bg-panel-elevated: #202328;
+      --line: #303236;
+      --line-highlight: #44474D;
+      --text: #F2EFE9;
+      --text-secondary: #A5A39E;
+      --muted: #7C7A75;
+      --accent: #FF7043;
+      --accent-hover: #FF8A65;
+      --accent-muted: #B95438;
+      --accent-dim: rgba(255, 112, 67, 0.12);
+      --accent-glow: rgba(255, 112, 67, 0.28);
+      --accent-sky: #E2DFD7;
+      --accent-cyan: #94A3B8;
+      --badge-bg: rgba(255, 112, 67, 0.08);
+      --badge-border: rgba(255, 112, 67, 0.30);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -168,7 +172,7 @@
 
     ::selection {
       background: var(--accent);
-      color: #0B1026;
+      color: #101113;
     }
 
     a {
@@ -209,7 +213,7 @@
       top: -60px;
       left: 20px;
       background: var(--accent);
-      color: #0B1026;
+      color: #101113;
       padding: 10px 18px;
       border-radius: var(--radius-sm);
       font-weight: 600;
@@ -221,17 +225,20 @@
       top: 16px;
     }
 
-    /* NAVIGATION */
+    /* FLOATING GLASS NAVIGATION */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, calc(100% - 32px));
       z-index: 100;
-      background: rgba(11, 16, 38, 0.72);
+      background: rgba(24, 26, 29, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
       transition: var(--transition);
     }
 
@@ -239,7 +246,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 70px;
+      height: 64px;
+      padding: 0 24px;
     }
 
     .logo {
@@ -332,7 +340,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #0B1026;
+      color: #101113;
       border-color: var(--accent);
       font-weight: 600;
     }
@@ -340,18 +348,18 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      box-shadow: 0 8px 28px rgba(184, 240, 30, 0.28);
+      box-shadow: 0 10px 30px rgba(255, 112, 67, 0.30);
       transform: translateY(-1px);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(242, 239, 233, 0.03);
       color: var(--text);
       border-color: var(--line-highlight);
     }
 
     .btn-ghost:hover {
-      background: rgba(184, 240, 30, 0.08);
+      background: rgba(255, 112, 67, 0.08);
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-1px);
@@ -444,7 +452,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(184, 240, 30, 0.08);
+      background: rgba(255, 112, 67, 0.08);
       border: 1px solid var(--badge-border);
       padding: 6px 14px;
       border-radius: 30px;
@@ -486,9 +494,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(3.1rem, 6.8vw, 5.35rem);
+      font-size: clamp(3.2rem, 7vw, 5.5rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 1.01;
       letter-spacing: -0.035em;
       margin-bottom: 26px;
     }
@@ -559,10 +567,28 @@
       background: var(--bg-panel);
       padding: 24px 22px;
       transition: var(--transition);
+      position: relative;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .metric-card:hover {
       background: var(--bg-panel-elevated);
+    }
+
+    .metric-card:hover::before {
+      transform: scaleX(1);
     }
 
     .metric-value {
@@ -584,19 +610,28 @@
       line-height: 1.35;
     }
 
-    /* ABOUT */
+    /* ABOUT — Asymmetric Editorial Layout */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 56px;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 64px;
       align-items: start;
+    }
+
+    .about-story p:first-child {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--text);
+      padding-left: 20px;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 26px;
     }
 
     .about-story p {
       color: var(--text-secondary);
       font-size: 16px;
       margin-bottom: 20px;
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
     .about-story p strong {
@@ -610,9 +645,12 @@
 
     .spec-sheet {
       border: 1px solid var(--line);
+      border-top: 2px solid var(--accent);
       border-radius: var(--radius-md);
       background: var(--bg-panel);
       overflow: hidden;
+      position: sticky;
+      top: 96px;
     }
 
     .spec-header {
@@ -657,6 +695,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+      counter-reset: skill-idx;
     }
 
     .skill-category {
@@ -665,6 +704,19 @@
       border-radius: var(--radius-md);
       padding: 28px;
       transition: var(--transition);
+      counter-increment: skill-idx;
+    }
+
+    .skill-category::before {
+      content: "0" counter(skill-idx);
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      opacity: 0.7;
     }
 
     .skill-category:hover {
@@ -716,7 +768,7 @@
     }
 
     .chip:hover {
-      background: rgba(184, 240, 30, 0.08);
+      background: rgba(255, 112, 67, 0.09);
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-2px);
@@ -846,20 +898,29 @@
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     }
 
-    /* Flagship / Featured Project Layout */
+    /* Flagship / Featured Project Layout — Large Image-Led Showcases */
     .project-card.featured {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.32fr 1fr;
     }
 
     .project-visual {
-      background: #06090d;
+      background: #0C0D0F;
       position: relative;
-      min-height: 280px;
+      min-height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       border-right: 1px solid var(--line);
+    }
+
+    .project-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 17, 19, 0.16) 0%, transparent 40%, rgba(16, 17, 19, 0.78) 100%);
+      pointer-events: none;
+      z-index: 1;
     }
 
     .project-visual img {
@@ -989,11 +1050,28 @@
       background: var(--bg-panel);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 32px 28px;
+      padding: 34px 30px;
       transition: var(--transition);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0.45;
+      transition: opacity 0.3s ease;
+    }
+
+    .achievement-card:hover::before {
+      opacity: 1;
     }
 
     .achievement-card:hover {
@@ -1246,9 +1324,10 @@
     }
 
     .contact-info h2 {
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-size: clamp(2.5rem, 5vw, 3.9rem);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
       margin-bottom: 22px;
     }
 
@@ -1360,7 +1439,7 @@
 
     .form-status.success {
       display: block;
-      background: rgba(184, 240, 30, 0.1);
+      background: rgba(255, 112, 67, 0.1);
       border: 1px solid var(--accent);
       color: var(--accent);
     }
@@ -1643,7 +1722,8 @@
     }
 
     /* Lenis Smooth Scroll Compatibility */
-    html.lenis, html.lenis body {
+    html.lenis,
+    html.lenis body {
       height: auto;
     }
 
@@ -1683,7 +1763,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(188, 212, 242, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(242, 239, 233, 0.065) 1px, transparent 1px);
       background-size: 28px 28px;
       mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 100%);
@@ -1695,7 +1775,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      opacity: 0.032;
+      opacity: 0.035;
       pointer-events: none;
       z-index: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -1703,9 +1783,9 @@
 
     /* Scrolled floating glass header polish */
     nav.nav-scrolled {
-      background: rgba(11, 16, 38, 0.88);
-      border-bottom-color: var(--line-highlight);
-      box-shadow: 0 10px 34px rgba(3, 6, 18, 0.45);
+      background: rgba(24, 26, 29, 0.88);
+      border-color: var(--line-highlight);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     /* Smooth nav link underline */
@@ -1751,10 +1831,10 @@
       position: absolute;
       top: -160px;
       right: -120px;
-      width: 760px;
-      height: 760px;
+      width: 780px;
+      height: 780px;
       background:
-        radial-gradient(circle at 48% 48%, rgba(184, 240, 30, 0.14) 0%, rgba(184, 240, 30, 0.045) 38%, transparent 70%);
+        radial-gradient(circle at 48% 48%, rgba(255, 112, 67, 0.16) 0%, rgba(255, 112, 67, 0.05) 38%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       animation: ambientFloat 14s ease-in-out infinite alternate;
@@ -1767,7 +1847,7 @@
       left: -140px;
       width: 580px;
       height: 580px;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.08) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.07) 0%, transparent 68%);
       pointer-events: none;
       z-index: 0;
     }
@@ -1808,8 +1888,13 @@
     }
 
     @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     @keyframes ambientFloat {
@@ -1817,6 +1902,7 @@
         transform: translate3d(0, 0, 0) scale(1);
         opacity: 0.75;
       }
+
       100% {
         transform: translate3d(-32px, 24px, 0) scale(1.08);
         opacity: 1;
@@ -1840,11 +1926,12 @@
     @keyframes navReveal {
       from {
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translate3d(-50%, -14px, 0);
       }
+
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
@@ -1854,6 +1941,7 @@
         filter: blur(6px);
         transform: translateY(18px);
       }
+
       to {
         opacity: 1;
         filter: blur(0px);
@@ -1867,6 +1955,7 @@
         filter: blur(6px);
         transform: translateY(105%);
       }
+
       to {
         opacity: 1;
         filter: blur(0px);
@@ -1878,6 +1967,7 @@
       from {
         opacity: 0;
       }
+
       to {
         opacity: 0.52;
       }
@@ -1979,7 +2069,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 240, 30, 0.075), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 112, 67, 0.085), transparent 60%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -2018,12 +2108,12 @@
       right: 14px;
       bottom: 14px;
       z-index: 3;
-      background: rgba(11, 16, 38, 0.86);
+      background: rgba(16, 17, 19, 0.86);
       background-image:
-        linear-gradient(rgba(188, 212, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(188, 212, 242, 0.04) 1px, transparent 1px);
+        linear-gradient(rgba(242, 239, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 239, 233, 0.04) 1px, transparent 1px);
       background-size: 16px 16px;
-      border: 1px solid rgba(184, 240, 30, 0.28);
+      border: 1px solid rgba(255, 112, 67, 0.34);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
       backdrop-filter: blur(12px);
@@ -2091,10 +2181,12 @@
         stroke-dashoffset: 420;
         opacity: 0.4;
       }
+
       65% {
         stroke-dashoffset: 0;
         opacity: 1;
       }
+
       100% {
         stroke-dashoffset: -420;
         opacity: 0.35;
@@ -2128,8 +2220,8 @@
     .education-card:hover,
     .contact-method-card:hover,
     .timeline-card:hover {
-      border-color: rgba(184, 240, 30, 0.32);
-      box-shadow: 0 16px 40px rgba(3, 6, 18, 0.42);
+      border-color: rgba(255, 112, 67, 0.36);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
     }
 
     @media (max-width: 960px) {
@@ -2139,9 +2231,41 @@
         right: -190px;
         opacity: 0.38;
       }
+      .project-card.featured {
+        grid-template-columns: 1fr;
+      }
+      .project-visual {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        min-height: 260px;
+      }
+      .spec-sheet {
+        position: static;
+      }
     }
 
     @media (max-width: 768px) {
+      nav {
+        top: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+      }
+      @keyframes navReveal {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       .hero-turbine-subject {
         width: 440px;
         height: 440px;
@@ -2152,6 +2276,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .hero::before,
       .turbine-rotor-outer,
       .turbine-rotor-mid,
@@ -2202,7 +2327,8 @@
       </div>
 
       <div class="nav-actions">
-        <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-outline btn-sm" id="navResumeBtn" aria-label="Download Resume (PDF)">
+        <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf"
+          class="btn btn-outline btn-sm" id="navResumeBtn" aria-label="Download Resume (PDF)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -2239,7 +2365,8 @@
     <a href="#education" class="drawer-link">06. Education</a>
     <a href="#contact" class="drawer-link">07. Contact</a>
     <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
-      <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-outline" id="drawerResumeBtn" style="width:100%;text-align:center;">Download Resume</a>
+      <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-outline"
+        id="drawerResumeBtn" style="width:100%;text-align:center;">Download Resume</a>
       <a href="#contact" class="btn btn-primary drawer-link" style="width:100%;text-align:center;">Get in Touch</a>
     </div>
   </div>
@@ -2252,44 +2379,44 @@
         <svg class="turbine-svg" viewBox="0 0 820 820" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="turbineGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#B8F01E" stop-opacity="0.34"/>
-              <stop offset="38%" stop-color="#B8F01E" stop-opacity="0.09"/>
-              <stop offset="72%" stop-color="#60A5FA" stop-opacity="0.04"/>
-              <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#FF7043" stop-opacity="0.34"/>
+              <stop offset="38%" stop-color="#FF7043" stop-opacity="0.09"/>
+              <stop offset="72%" stop-color="#F2EFE9" stop-opacity="0.035"/>
+              <stop offset="100%" stop-color="#101113" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="bladeLime" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#B8F01E" stop-opacity="0.78"/>
-              <stop offset="100%" stop-color="#BCD4F2" stop-opacity="0.12"/>
+            <linearGradient id="bladeOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF7043" stop-opacity="0.80"/>
+              <stop offset="100%" stop-color="#F2EFE9" stop-opacity="0.12"/>
             </linearGradient>
           </defs>
-          <circle cx="410" cy="410" r="395" fill="url(#turbineGlow)"/>
+          <circle cx="410" cy="410" r="395" fill="url(#turbineGlow)" />
           <!-- Outer precision coordinate ring -->
           <g class="turbine-rotor-outer">
-            <circle cx="410" cy="410" r="372" stroke="rgba(188,212,242,0.16)" stroke-width="1" stroke-dasharray="6 10"/>
-            <circle cx="410" cy="410" r="336" stroke="rgba(184,240,30,0.22)" stroke-width="1"/>
-            <circle cx="410" cy="38" r="4.5" fill="#B8F01E"/>
-            <circle cx="746" cy="410" r="3.5" fill="#BCD4F2"/>
-            <line x1="410" y1="22" x2="410" y2="54" stroke="#B8F01E" stroke-width="1.5"/>
-            <line x1="410" y1="766" x2="410" y2="798" stroke="rgba(188,212,242,0.4)" stroke-width="1.5"/>
+            <circle cx="410" cy="410" r="372" stroke="rgba(242,239,233,0.14)" stroke-width="1" stroke-dasharray="6 10"/>
+            <circle cx="410" cy="410" r="336" stroke="rgba(255,112,67,0.26)" stroke-width="1"/>
+            <circle cx="410" cy="38" r="4.5" fill="#FF7043"/>
+            <circle cx="746" cy="410" r="3.5" fill="#F2EFE9"/>
+            <line x1="410" y1="22" x2="410" y2="54" stroke="#FF7043" stroke-width="1.5"/>
+            <line x1="410" y1="766" x2="410" y2="798" stroke="rgba(242,239,233,0.38)" stroke-width="1.5"/>
           </g>
           <!-- Swept aerospace turbine blades -->
           <g class="turbine-rotor-mid">
-            <circle cx="410" cy="410" r="264" stroke="rgba(184,240,30,0.24)" stroke-width="1.2" stroke-dasharray="28 14"/>
-            <path d="M410 410 C455 280, 560 190, 668 180 C580 250, 495 325, 410 410 Z" fill="url(#bladeLime)" opacity="0.34"/>
-            <path d="M410 410 C540 455, 630 560, 640 668 C570 580, 495 495, 410 410 Z" fill="url(#bladeLime)" opacity="0.28"/>
-            <path d="M410 410 C365 540, 260 630, 152 640 C240 570, 325 495, 410 410 Z" fill="url(#bladeLime)" opacity="0.34"/>
-            <path d="M410 410 C280 365, 190 260, 180 152 C250 240, 325 325, 410 410 Z" fill="url(#bladeLime)" opacity="0.28"/>
-            <path d="M410 410 C380 265, 425 145, 515 78 C472 178, 442 288, 410 410 Z" stroke="rgba(184,240,30,0.45)" stroke-width="1"/>
-            <path d="M410 410 C555 380, 675 425, 742 515 C642 472, 532 442, 410 410 Z" stroke="rgba(188,212,242,0.3)" stroke-width="1"/>
-            <path d="M410 410 C440 555, 395 675, 305 742 C348 642, 378 532, 410 410 Z" stroke="rgba(184,240,30,0.45)" stroke-width="1"/>
-            <path d="M410 410 C265 440, 145 395, 78 305 C178 348, 288 378, 410 410 Z" stroke="rgba(188,212,242,0.3)" stroke-width="1"/>
+            <circle cx="410" cy="410" r="264" stroke="rgba(255,112,67,0.24)" stroke-width="1.2" stroke-dasharray="28 14"/>
+            <path d="M410 410 C455 280, 560 190, 668 180 C580 250, 495 325, 410 410 Z" fill="url(#bladeOrange)" opacity="0.34"/>
+            <path d="M410 410 C540 455, 630 560, 640 668 C570 580, 495 495, 410 410 Z" fill="url(#bladeOrange)" opacity="0.28"/>
+            <path d="M410 410 C365 540, 260 630, 152 640 C240 570, 325 495, 410 410 Z" fill="url(#bladeOrange)" opacity="0.34"/>
+            <path d="M410 410 C280 365, 190 260, 180 152 C250 240, 325 325, 410 410 Z" fill="url(#bladeOrange)" opacity="0.28"/>
+            <path d="M410 410 C380 265, 425 145, 515 78 C472 178, 442 288, 410 410 Z" stroke="rgba(255,112,67,0.48)" stroke-width="1"/>
+            <path d="M410 410 C555 380, 675 425, 742 515 C642 472, 532 442, 410 410 Z" stroke="rgba(242,239,233,0.28)" stroke-width="1"/>
+            <path d="M410 410 C440 555, 395 675, 305 742 C348 642, 378 532, 410 410 Z" stroke="rgba(255,112,67,0.48)" stroke-width="1"/>
+            <path d="M410 410 C265 440, 145 395, 78 305 C178 348, 288 378, 410 410 Z" stroke="rgba(242,239,233,0.28)" stroke-width="1"/>
           </g>
           <!-- Inner sensor core -->
           <g class="turbine-rotor-core">
-            <circle cx="410" cy="410" r="142" stroke="rgba(184,240,30,0.5)" stroke-width="1.2" stroke-dasharray="4 8"/>
-            <circle cx="410" cy="410" r="88" stroke="rgba(188,212,242,0.35)" stroke-width="1"/>
-            <circle cx="410" cy="410" r="24" fill="rgba(184,240,30,0.18)" stroke="#B8F01E" stroke-width="1.5"/>
-            <circle cx="410" cy="410" r="6" fill="#B8F01E"/>
+            <circle cx="410" cy="410" r="142" stroke="rgba(255,112,67,0.52)" stroke-width="1.2" stroke-dasharray="4 8"/>
+            <circle cx="410" cy="410" r="88" stroke="rgba(242,239,233,0.32)" stroke-width="1"/>
+            <circle cx="410" cy="410" r="24" fill="rgba(255,112,67,0.18)" stroke="#FF7043" stroke-width="1.5"/>
+            <circle cx="410" cy="410" r="6" fill="#FF7043"/>
           </g>
         </svg>
       </div>
@@ -2321,7 +2448,8 @@
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-ghost" id="heroResumeBtn">
+          <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-ghost"
+            id="heroResumeBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -2401,25 +2529,31 @@
             <p>
               I am currently in my fourth semester of <strong>B.Tech in Artificial Intelligence &amp; Data
                 Science</strong> at <strong>B.S. Abdur Rahman Crescent Institute of Science and Technology</strong> in
-              Chennai. My academic and personal focus centers on building reliable, verifiable software systems that solve
+              Chennai. My academic and personal focus centers on building reliable, verifiable software systems that
+              solve
               tangible engineering problems.
             </p>
             <p>
               Rather than relying solely on high-level abstractions, I believe in understanding the stack from the
-              ground up. That has meant implementing 15 core searching, sorting, and graph algorithms in pure C, studying
-              campus network topologies down to layer-2 frames, and building full-stack platforms with relational database
+              ground up. That has meant implementing 15 core searching, sorting, and graph algorithms in pure C,
+              studying
+              campus network topologies down to layer-2 frames, and building full-stack platforms with relational
+              database
               architectures and RESTful Python microservices.
             </p>
             <p>
               Most recently, I participated in the 36-hour <strong>T-Hub × Crescent Institute BUILDX Hackathon
                 2026</strong>, where our team addressed the Aerospace &amp; Defence challenge: <em>"Predict Aircraft
-                Component Failures Before They Happen."</em> We designed <strong>AeroSim</strong>, an engineering digital
+                Component Failures Before They Happen."</em> We designed <strong>AeroSim</strong>, an engineering
+              digital
               twin combining physics-based degradation models with sensor telemetry and a two-stage Bayesian-inspired
               learning process.
             </p>
             <p>
-              I am actively seeking <strong>internships, research assistantships, and software engineering roles</strong>
-              where I can apply strong technical fundamentals, learn from senior engineering mentors, and build impactful
+              I am actively seeking <strong>internships, research assistantships, and software engineering
+                roles</strong>
+              where I can apply strong technical fundamentals, learn from senior engineering mentors, and build
+              impactful
               software.
             </p>
           </div>
@@ -2468,7 +2602,8 @@
         <div class="section-head">
           <div class="section-kicker">02 / Technical Capabilities</div>
           <h2>Curated technologies verified through practical implementation.</h2>
-          <p>Every language, framework, and tool listed reflects active coursework, hackathons, and functional codebases.
+          <p>Every language, framework, and tool listed reflects active coursework, hackathons, and functional
+            codebases.
           </p>
         </div>
 
@@ -2500,7 +2635,9 @@
               <div class="category-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                  </path>
                   <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                   <line x1="12" y1="22.08" x2="12" y2="12"></line>
                 </svg>
@@ -2596,7 +2733,9 @@
               <div class="category-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                  </path>
                 </svg>
               </div>
               <h3>Developer Tools</h3>
@@ -2615,7 +2754,8 @@
     </section>
 
     <!-- EXPERIENCE SECTION -->
-    <section id="experience">      <div class="wrap">
+    <section id="experience">
+      <div class="wrap">
         <div class="section-head">
           <div class="section-kicker">03 / Experience &amp; Internships</div>
           <h2>Practical industry training and technical experience.</h2>
@@ -2639,8 +2779,10 @@
                 gaining practical exposure to software engineering and Machine Learning workflows.
               </p>
               <ul class="timeline-points">
-                <li>Developing Python web and backend applications using Flask through Aspirasys' IBM Generative Engineering internship.</li>
-                <li>Gaining practical industry exposure to Machine Learning concepts and applying them in Python-based application development.</li>
+                <li>Developing Python web and backend applications using Flask through Aspirasys' IBM Generative
+                  Engineering internship.</li>
+                <li>Gaining practical industry exposure to Machine Learning concepts and applying them in Python-based
+                  application development.</li>
                 <li>Building backend service layers, designing schemas, and working directly with APIs.</li>
               </ul>
               <div class="project-tags">
@@ -2663,11 +2805,14 @@
               </div>
               <div class="timeline-org">National Small Industries Corporation (NSIC) — Technical Services Centre</div>
               <p class="timeline-desc">
-                Completed hands-on industrial training in Machine Learning with Python at NSIC (a Government of India enterprise).
+                Completed hands-on industrial training in Machine Learning with Python at NSIC (a Government of India
+                enterprise).
               </p>
               <ul class="timeline-points">
-                <li>Completed hands-on training in Machine Learning with Python, covering the end-to-end ML lifecycle and introductory model workflows.</li>
-                <li>Practiced structured data handling with NumPy and Pandas, functions, and CSV-based data pipelines.</li>
+                <li>Completed hands-on training in Machine Learning with Python, covering the end-to-end ML lifecycle
+                  and introductory model workflows.</li>
+                <li>Practiced structured data handling with NumPy and Pandas, functions, and CSV-based data pipelines.
+                </li>
                 <li>Conducted exploratory data analysis, data preprocessing, and model evaluation routines.</li>
               </ul>
               <div class="project-tags">
@@ -2694,9 +2839,11 @@
                 machine learning integrations.
               </p>
               <ul class="timeline-points">
-                <li>Engineered the AeroSim prototype during the 36-hour BUILDX Hackathon 2026, building digital twins for
+                <li>Engineered the AeroSim prototype during the 36-hour BUILDX Hackathon 2026, building digital twins
+                  for
                   aerospace component failure prediction.</li>
-                <li>Architected the Smart Pharmacy Intelligence System (SPIS) full-stack platform with JWT authentication,
+                <li>Architected the Smart Pharmacy Intelligence System (SPIS) full-stack platform with JWT
+                  authentication,
                   MySQL schema design, and FastAPI prediction microservice.</li>
                 <li>Implemented the 15-algorithm suite in ANSI C as part of the Algorithmic Design Lab coursework.</li>
               </ul>
@@ -2732,12 +2879,15 @@
                 alt="AeroSim Digital Twin 3D Component Failure Prediction Dashboard" loading="lazy">
               <div class="aerosim-telemetry-hud" aria-hidden="true">
                 <div class="telemetry-hud-top">
-                  <span class="telemetry-hud-status"><span class="telemetry-hud-dot"></span>DIGITAL TWIN TELEMETRY</span>
+                  <span class="telemetry-hud-status"><span class="telemetry-hud-dot"></span>DIGITAL TWIN
+                    TELEMETRY</span>
                   <span>PARIS-ERDOGAN · STAGE A/B</span>
                 </div>
                 <svg class="telemetry-wave-svg" viewBox="0 0 360 28" preserveAspectRatio="none">
-                  <path class="telemetry-wave-path secondary" d="M0,18 Q25,8 50,17 T100,15 T150,12 T200,19 T250,10 T300,16 T360,12" />
-                  <path class="telemetry-wave-path" d="M0,20 C24,20 32,6 54,14 C76,22 92,8 118,13 C144,18 164,5 190,14 C216,23 238,7 266,12 C294,17 322,6 360,11" />
+                  <path class="telemetry-wave-path secondary"
+                    d="M0,18 Q25,8 50,17 T100,15 T150,12 T200,19 T250,10 T300,16 T360,12" />
+                  <path class="telemetry-wave-path"
+                    d="M0,20 C24,20 32,6 54,14 C76,22 92,8 118,13 C144,18 164,5 190,14 C216,23 238,7 266,12 C294,17 322,6 360,11" />
                 </svg>
               </div>
             </div>
@@ -2750,10 +2900,12 @@
                 <h3>AeroSim — Aircraft Component Failure Prediction</h3>
                 <div class="project-tagline">"Predict Aircraft Component Failures Before They Happen."</div>
                 <p class="project-desc">
-                  Engineered during the 36-hour <strong>T-Hub × Crescent Institute BUILDX Hackathon 2026</strong> (Nov 4–5,
+                  Engineered during the 36-hour <strong>T-Hub × Crescent Institute BUILDX Hackathon 2026</strong> (Nov
+                  4–5,
                   2026, Chennai). AeroSim is an engineering digital twin platform that models individual aircraft
                   components (engine mounts, landing gears, turbine blades, hydraulic actuators) using physics-based
-                  degradation equations (fatigue, crack growth, thermal creep, seal wear) and flight telemetry. Features a
+                  degradation equations (fatigue, crack growth, thermal creep, seal wear) and flight telemetry. Features
+                  a
                   controlled two-stage update method: Stage A operational model correction and Stage B
                   inspection-confirmed damage correction.
                 </p>
@@ -2770,8 +2922,8 @@
                 </div>
               </div>
               <div class="project-actions">
-                <button class="btn btn-primary btn-sm"
-                  onclick="openProjectModal('aerosim')">View Details &amp; Architecture</button>
+                <button class="btn btn-primary btn-sm" onclick="openProjectModal('aerosim')">View Details &amp;
+                  Architecture</button>
                 <a href="https://github.com/Samxxr007/AEROSIM" target="_blank" rel="noopener noreferrer"
                   class="btn btn-outline btn-sm">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2975,14 +3127,17 @@
               <div class="achievement-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
                 </svg>
               </div>
               <div class="achievement-meta">COMPETITIVE HACKATHON · 2026</div>
               <h3>BUILDX Hackathon 2026</h3>
               <p>
                 Selected participant in the intensive 36-hour hackathon hosted by <strong>T-Hub × B.S. Abdur Rahman
-                  Crescent Institute</strong> (Nov 4–5, 2026). Competed in the Aerospace &amp; Defence domain, architecting
+                  Crescent Institute</strong> (Nov 4–5, 2026). Competed in the Aerospace &amp; Defence domain,
+                architecting
                 the <strong>AeroSim</strong> digital twin prototype.
               </p>
             </div>
@@ -3003,7 +3158,10 @@
               <div class="achievement-meta">TECHNICAL CERTIFICATIONS · 2024</div>
               <h3>SINE IIT Bombay &amp; EduPyramids</h3>
               <p>
-                Completed four rigorous technical certifications with verified scores: <strong>R Training (97.5%)</strong>, <strong>Advanced C++ Training (85%)</strong>, <strong>Linux Training (80%)</strong>, and <strong>C Training (72.5%)</strong>, certified through EduPyramids in association with SINE IIT Bombay.
+                Completed four rigorous technical certifications with verified scores: <strong>R Training
+                  (97.5%)</strong>, <strong>Advanced C++ Training (85%)</strong>, <strong>Linux Training (80%)</strong>,
+                and <strong>C Training (72.5%)</strong>, certified through EduPyramids in association with SINE IIT
+                Bombay.
               </p>
             </div>
             <div class="mono" style="font-size:12px;color:var(--muted);">SINE IIT Bombay · EduPyramids</div>
@@ -3022,7 +3180,9 @@
               <div class="achievement-meta">SKILL VERIFICATION · 2024</div>
               <h3>HackerRank &amp; NSIC Certifications</h3>
               <p>
-                Earned certified proficiency badges in <strong>HackerRank Python (Basic)</strong> and <strong>HackerRank SQL (Basic)</strong>, alongside the <strong>NSIC Machine Learning with Python</strong> credential from the Government of India enterprise.
+                Earned certified proficiency badges in <strong>HackerRank Python (Basic)</strong> and <strong>HackerRank
+                  SQL (Basic)</strong>, alongside the <strong>NSIC Machine Learning with Python</strong> credential from
+                the Government of India enterprise.
               </p>
             </div>
             <div class="mono" style="font-size:12px;color:var(--muted);">HackerRank &amp; NSIC Govt of India</div>
@@ -3071,11 +3231,13 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </div>
-                <p class="repo-desc">SPIS: AI-Powered Pharmacy Management Platform combining React, Node.js, and FastAPI ML
+                <p class="repo-desc">SPIS: AI-Powered Pharmacy Management Platform combining React, Node.js, and FastAPI
+                  ML
                   microservice.</p>
               </div>
               <div class="repo-footer">
-                <span class="repo-lang"><span class="lang-dot" style="background:#61dafb;"></span>JavaScript / React</span>
+                <span class="repo-lang"><span class="lang-dot" style="background:#61dafb;"></span>JavaScript /
+                  React</span>
                 <a href="https://github.com/Rashad-007/Pharmacy-Management-System" target="_blank"
                   rel="noopener noreferrer" style="color:var(--accent);">Code ↗</a>
               </div>
@@ -3092,11 +3254,13 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </div>
-                <p class="repo-desc">BUILDX Hackathon 2026: Aircraft component failure prediction digital twin with Three.js
+                <p class="repo-desc">BUILDX Hackathon 2026: Aircraft component failure prediction digital twin with
+                  Three.js
                   and physics models.</p>
               </div>
               <div class="repo-footer">
-                <span class="repo-lang"><span class="lang-dot" style="background:#3572A5;"></span>Python / TypeScript</span>
+                <span class="repo-lang"><span class="lang-dot" style="background:#3572A5;"></span>Python /
+                  TypeScript</span>
                 <a href="https://github.com/Samxxr007/AEROSIM" target="_blank" rel="noopener noreferrer"
                   style="color:var(--accent);">Code ↗</a>
               </div>
@@ -3113,7 +3277,8 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </div>
-                <p class="repo-desc">Python arcade clone of the classic browser Dino runner implementing real-time game loops
+                <p class="repo-desc">Python arcade clone of the classic browser Dino runner implementing real-time game
+                  loops
                   and collision logic.</p>
               </div>
               <div class="repo-footer">
@@ -3145,7 +3310,8 @@
               <span class="edu-badge cgpa">CGPA: 7.0 / 10.0</span>
             </div>
             <p style="color:var(--text-secondary);font-size:15px;line-height:1.65;">
-              A four-year degree combining core computer engineering with advanced statistical analysis, machine learning
+              A four-year degree combining core computer engineering with advanced statistical analysis, machine
+              learning
               algorithms, relational databases, and low-level system design. Focused on hands-on lab work and continuous
               project-based learning.
             </p>
@@ -3176,7 +3342,8 @@
               <span class="edu-badge">Class X: 80%</span>
             </div>
             <p style="color:var(--text-secondary);font-size:15px;line-height:1.65;">
-              Completed formal schooling with rigorous concentration in mathematics, physics, and computer science fundamentals.
+              Completed formal schooling with rigorous concentration in mathematics, physics, and computer science
+              fundamentals.
             </p>
           </div>
 
@@ -3199,14 +3366,16 @@
         <div class="section-head">
           <div class="section-kicker">08 / Direct Communication</div>
           <h2>Have an interesting idea or opportunity?<br>Let's connect.</h2>
-          <p>Whether you're looking for an engineering intern, exploring a collaborative project, or want to review my code,
+          <p>Whether you're looking for an engineering intern, exploring a collaborative project, or want to review my
+            code,
             my inbox is open.</p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-info">
             <div class="contact-methods">
-              <div class="contact-method-card" onclick="copyEmail()" style="cursor:pointer;" title="Click to copy email">
+              <div class="contact-method-card" onclick="copyEmail()" style="cursor:pointer;"
+                title="Click to copy email">
                 <div class="contact-method-left">
                   <div class="contact-method-icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -3276,7 +3445,8 @@
               </a>
             </div>
 
-            <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-primary" id="contactResumeBtn" style="width:100%;text-align:center;">
+            <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf"
+              class="btn btn-primary" id="contactResumeBtn" style="width:100%;text-align:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -3425,7 +3595,7 @@
                 e.preventDefault();
                 lenis.scrollTo(target, { offset: -70, duration: 1.1 });
               }
-            } catch (err) {}
+            } catch (err) { }
           }
         });
       });
@@ -3523,7 +3693,7 @@
           const A = nodes[a], B = nodes[b];
           if (!A || !B) return;
           const lit = activeSet.has(a) && activeSet.has(b);
-          ctx.strokeStyle = lit ? 'rgba(184, 240, 30, 0.48)' : 'rgba(163, 174, 194, 0.12)';
+          ctx.strokeStyle = lit ? 'rgba(255, 112, 67, 0.50)' : 'rgba(165, 163, 158, 0.13)';
           ctx.lineWidth = lit ? 1.4 : 1;
           ctx.beginPath();
           ctx.moveTo(A.x, A.y);
@@ -3542,7 +3712,7 @@
             if (dist < 170) {
               nearPointer = true;
               const alpha = (1 - dist / 170) * 0.35;
-              ctx.strokeStyle = 'rgba(188, 212, 242, ' + alpha.toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(242, 239, 233, ' + alpha.toFixed(3) + ')';
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
@@ -3553,18 +3723,18 @@
 
           ctx.beginPath();
           ctx.arc(n.x, n.y, lit ? 4.5 : (nearPointer ? 4 : 3), 0, Math.PI * 2);
-          ctx.fillStyle = lit ? '#B8F01E' : (nearPointer ? '#BCD4F2' : 'rgba(163, 174, 194, 0.45)');
+          ctx.fillStyle = lit ? '#FF7043' : (nearPointer ? '#F2EFE9' : 'rgba(165, 163, 158, 0.45)');
           ctx.fill();
 
           if (lit || nearPointer) {
-            ctx.shadowColor = lit ? '#B8F01E' : '#BCD4F2';
+            ctx.shadowColor = lit ? '#FF7043' : '#F2EFE9';
             ctx.shadowBlur = 8;
             ctx.fill();
             ctx.shadowBlur = 0;
           }
 
           ctx.font = '11px "JetBrains Mono", monospace';
-          ctx.fillStyle = (lit || nearPointer) ? 'rgba(241, 245, 249, 0.92)' : 'rgba(163, 174, 194, 0.36)';
+          ctx.fillStyle = (lit || nearPointer) ? 'rgba(242, 239, 233, 0.92)' : 'rgba(165, 163, 158, 0.36)';
           ctx.fillText(n.label, n.x + 8, n.y - 8);
         });
 
@@ -3905,7 +4075,7 @@
             if (followersEl) followersEl.textContent = data.followers + ' Followers';
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     })();
 
     /* ═════════════════════════════════════════════════════
@@ -4081,7 +4251,7 @@
         revealTargets.forEach(el => el.classList.add('is-visible'));
       }
     })();
-    </script>
+  </script>
 
 
 </body>
