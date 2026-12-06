@@ -110,6 +110,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+    }
+  </script>
+
   <style>
     :root {
       --bg: #090c10;
@@ -125,6 +131,9 @@
       --accent-hover: #7ff2dd;
       --accent-dim: rgba(94, 234, 212, 0.12);
       --accent-glow: rgba(94, 234, 212, 0.25);
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-amber: #fbbf24;
       --badge-bg: rgba(94, 234, 212, 0.08);
       --badge-border: rgba(94, 234, 212, 0.22);
       --radius-sm: 6px;
@@ -1650,244 +1659,387 @@
     }
 
     /* ═══════════════════════════════════════════
-       CINEMATIC BUILD ANIMATION
+       PORTFOLIO PAGE-LOAD, SCROLL & INTERACTIONS
     ═══════════════════════════════════════════ */
-    #build-intro {
+
+    /* Scroll Progress Hairline */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-indigo));
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Subtle editorial dot-grid atmosphere */
+    body::before {
+      content: '';
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      pointer-events: auto;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    #build-intro.hidden {
-      display: none;
-    }
-
-    #build-intro.exiting {
+      background-image: radial-gradient(rgba(130, 146, 162, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .intro-terminal {
-      width: min(560px, 90vw);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.8;
+    /* Scrolled header polish */
+    nav.nav-scrolled {
+      background: rgba(9, 12, 16, 0.94);
+      border-bottom-color: var(--line-highlight);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Smooth nav link underline */
+    .navlinks a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .navlinks a:hover::after,
+    .navlinks a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Subtle button micro-interactions */
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn svg {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .btn-ghost:hover svg {
+      transform: translateY(1px);
+    }
+
+    /* Subtle ambient background glow & orbital rings in hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -140px;
+      right: -100px;
+      width: 680px;
+      height: 680px;
+      background:
+        radial-gradient(circle at 45% 45%, rgba(94, 234, 212, 0.10) 0%, rgba(56, 189, 248, 0.04) 42%, transparent 72%);
       pointer-events: none;
+      z-index: 0;
+      animation: ambientFloat 14s ease-in-out infinite alternate;
     }
 
-    .intro-line {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .intro-line.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .intro-line .prompt {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .intro-line .text-dim { color: var(--muted); }
-    .intro-line .text-accent { color: var(--accent); }
-    .intro-line .text-ok {
-      color: #4ade80;
-      font-weight: 600;
-    }
-
-    .intro-logo-wrap {
-      margin-top: 28px;
-      opacity: 0;
-      transform: scale(0.96);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -180px;
+      left: -140px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.055) 0%, transparent 68%);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .intro-logo-wrap .logo-dot-lg {
-      width: 10px;
-      height: 10px;
+    .hero-orbit {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      width: 640px;
+      height: 640px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+    }
+
+    .hero-orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(94, 234, 212, 0.16);
+      animation: orbitSpin 48s linear infinite;
+    }
+
+    .hero-orbit-ring.ring-2 {
+      inset: 76px;
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.11);
+      animation-direction: reverse;
+      animation-duration: 34s;
+    }
+
+    .hero-orbit-ring.ring-3 {
+      inset: 165px;
+      border-style: dotted;
+      border-color: rgba(94, 234, 212, 0.22);
+      animation-duration: 24s;
+    }
+
+    .hero-orbit-ring::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transform: translateX(-50%);
     }
 
-    .intro-logo-wrap span { color: var(--accent); }
-
-    .intro-logo-wrap.visible {
-      opacity: 1;
-      transform: scale(1);
+    .hero-orbit-ring.ring-2::after {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      top: auto;
+      bottom: -3px;
     }
 
-    .intro-skip-hint {
-      position: absolute;
-      bottom: 24px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
-      user-select: none;
-      pointer-events: none;
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    #build-intro:hover .intro-skip-hint {
-      opacity: 1;
-      color: var(--text-secondary);
+    @keyframes ambientFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(-32px, 24px, 0) scale(1.08);
+        opacity: 1;
+      }
     }
 
-    #build-intro.exiting .intro-skip-hint {
+    /* Word-by-word hero title reveal */
+    .hero-word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+
+    .hero-word {
+      display: inline-block;
+    }
+
+    /* Initial page-load choreography */
+    @keyframes navReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUpReveal {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wordSlideUp {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(105%);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes canvasFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 0.52;
+      }
+    }
+
+    html.js-anim nav {
+      animation: navReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    html.js-anim #graph {
+      animation: canvasFadeIn 1.1s ease-out both;
+    }
+
+    html.js-anim .hero .status-badge {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+    }
+
+    html.js-anim .hero .hero-eyebrow {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    }
+
+    html.js-anim .hero-word {
+      animation: wordSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(0.22s + var(--word-i, 0) * 45ms) both;
+    }
+
+    html.js-anim .hero .hero-desc {
+      animation: fadeUpReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+    }
+
+    html.js-anim .hero .hero-actions .btn:nth-child(1) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both;
+    }
+
+    html.js-anim .hero .hero-actions .btn:nth-child(2) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+    }
+
+    html.js-anim .hero .hero-actions .btn:nth-child(3) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.76s both;
+    }
+
+    html.js-anim .hero .hero-socials {
+      animation: fadeUpReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both;
+    }
+
+    html.js-anim .hero .metrics-strip .metric-card:nth-child(1) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.86s both;
+    }
+
+    html.js-anim .hero .metrics-strip .metric-card:nth-child(2) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.93s both;
+    }
+
+    html.js-anim .hero .metrics-strip .metric-card:nth-child(3) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.00s both;
+    }
+
+    html.js-anim .hero .metrics-strip .metric-card:nth-child(4) {
+      animation: fadeUpReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.07s both;
+    }
+
+    /* Scroll-triggered blur-to-focus reveals */
+    html.js-anim [data-reveal] {
       opacity: 0;
+      filter: blur(8px);
+      transform: translateY(24px) scale(0.985);
+      transition:
+        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        filter 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+      will-change: opacity, filter, transform;
     }
 
-    /* Curtain slide-up exit */
-    .intro-curtain-top,
-    .intro-curtain-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background: var(--bg);
-      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+    html.js-anim [data-reveal].is-visible {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
     }
 
-    .intro-curtain-top {
-      top: 0;
-      transform: translateY(0);
-    }
-
-    .intro-curtain-bottom {
-      bottom: 0;
-      transform: translateY(0);
-    }
-
-    #build-intro.exiting .intro-terminal,
-    #build-intro.exiting .intro-logo-wrap {
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    #build-intro.exiting .intro-curtain-top {
-      transform: translateY(-100%);
-    }
-
-    #build-intro.exiting .intro-curtain-bottom {
-      transform: translateY(100%);
-    }
-
-    /* ═══════════════════════════════════════════
-       AGENTIC BUILD ANIMATION (STUDIO WORKSPACE)
-    ═══════════════════════════════════════════ */
-    .workflow-section {
+    /* Interactive cursor spotlight on cards */
+    .skill-category,
+    .project-card,
+    .achievement-card,
+    .repo-card,
+    .education-card,
+    .contact-method-card,
+    .timeline-card {
       position: relative;
     }
 
-    .workflow-disclaimer {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 5px 14px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 32px;
+    .skill-category::after,
+    .project-card::after,
+    .achievement-card::after,
+    .repo-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .workflow-disclaimer::before {
-      content: 'ℹ';
-      color: var(--accent);
-      font-size: 13px;
+    .skill-category:hover::after,
+    .project-card:hover::after,
+    .achievement-card:hover::after,
+    .repo-card:hover::after {
+      opacity: 1;
     }
 
-    /* Studio Main Container */
-    .wf-studio {
-      background: var(--bg-panel);
-      border: 1px solid var(--line-highlight);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(94, 234, 212, 0.08);
-      overflow: hidden;
+    /* AeroSim Telemetry HUD Overlay (Project 01 Visual) */
+    .aerosim-telemetry-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      background: rgba(9, 12, 16, 0.82);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
-      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      gap: 6px;
+      pointer-events: none;
     }
 
-    .wf-studio:hover {
-      border-color: rgba(94, 234, 212, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(94, 234, 212, 0.06);
-    }
-
-    /* Window Titlebar */
-    .wf-titlebar {
+    .telemetry-hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
-      background: var(--bg-panel-elevated);
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      gap: 12px;
-      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
     }
 
-    .wf-window-controls {
-      display: flex;
-      gap: 7px;
-    }
-
-    .wf-window-controls .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .wf-window-controls .red { background: #ff5f56; }
-    .wf-window-controls .yellow { background: #ffbd2e; }
-    .wf-window-controls .green { background: #27c93f; }
-
-    .wf-window-title {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-    }
-
-    .wf-stage-pill {
+    .telemetry-hud-status {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(94, 234, 212, 0.08);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      border-radius: 14px;
-      padding: 3px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
+      gap: 6px;
       color: var(--accent);
     }
 
-    .wf-stage-pill .pill-dot {
+    .telemetry-hud-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -1896,615 +2048,105 @@
       animation: pulse 1.8s infinite;
     }
 
-    /* Agent Ribbon */
-    .wf-agent-ribbon {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 18px;
-      background: rgba(9, 12, 16, 0.6);
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-      gap: 8px;
-      scrollbar-width: none;
-    }
-
-    .wf-agent-ribbon::-webkit-scrollbar { display: none; }
-
-    .wf-ribbon-agent {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--bg-panel);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      transition: all 0.3s ease;
-      white-space: nowrap;
-    }
-
-    .wf-ribbon-agent .agent-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--muted);
-      transition: all 0.3s ease;
-    }
-
-    .wf-ribbon-agent .agent-task {
-      font-size: 10px;
-      color: var(--text-secondary);
-      opacity: 0.6;
-    }
-
-    .wf-ribbon-agent.active {
-      border-color: var(--accent);
-      background: rgba(94, 234, 212, 0.08);
-      color: var(--text);
-      box-shadow: 0 0 12px rgba(94, 234, 212, 0.15);
-    }
-
-    .wf-ribbon-agent.active .agent-dot {
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .wf-ribbon-agent.done {
-      border-color: rgba(94, 234, 212, 0.35);
-      color: var(--accent);
-    }
-
-    .wf-ribbon-agent.done .agent-dot {
-      background: var(--accent);
-    }
-
-    .wf-ribbon-arrow {
-      color: var(--line-highlight);
-      font-size: 12px;
-      user-select: none;
-    }
-
-    /* Studio Body Grid */
-    .wf-studio-body {
-      display: grid;
-      grid-template-columns: 200px 1.15fr 1.25fr;
-      min-height: 440px;
-      background: var(--bg);
-    }
-
-    /* Explorer */
-    .wf-explorer {
-      background: var(--bg-subtle);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .wf-panel-header {
-      padding: 10px 14px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .wf-file-tree {
-      padding: 12px 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-
-    .wf-tree-folder {
-      color: var(--text-secondary);
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-
-    .wf-folder-contents {
-      padding-left: 14px;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .wf-tree-file {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      opacity: 0.2;
-      transform: translateX(-4px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .wf-tree-file.visible {
-      opacity: 1;
-      transform: translateX(0);
-      color: var(--text-secondary);
-    }
-
-    .wf-tree-file.active-file {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .wf-git-badge {
-      padding: 10px 14px;
-      font-size: 11px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    /* Editor */
-    .wf-editor {
-      background: #0b0f14;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .wf-editor-tabs {
-      display: flex;
-      background: var(--bg-panel-elevated);
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-    }
-
-    .wf-tab {
-      padding: 8px 16px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: default;
-    }
-
-    .wf-tab.active {
-      background: #0b0f14;
-      color: var(--accent);
-      border-top: 2px solid var(--accent);
-    }
-
-    .wf-tab.inactive {
-      color: var(--muted);
-      opacity: 0.7;
-    }
-
-    .wf-code-view {
-      display: flex;
-      flex-grow: 1;
-      padding: 14px 0;
-      overflow-y: auto;
-    }
-
-    .wf-line-numbers {
-      width: 36px;
-      text-align: right;
-      padding-right: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.7;
-      color: rgba(130, 146, 162, 0.4);
-      user-select: none;
-    }
-
-    .wf-code-content {
-      margin: 0;
-      padding: 0 14px;
-      font-size: 12px;
-      line-height: 1.7;
-      color: #cbd5e1;
-      overflow-x: auto;
-      white-space: pre;
-      flex-grow: 1;
-    }
-
-    .wf-code-content .c-kw { color: #f472b6; font-weight: 600; }
-    .wf-code-content .c-fn { color: #60a5fa; }
-    .wf-code-content .c-str { color: #a7f3d0; }
-    .wf-code-content .c-acc { color: var(--accent); font-weight: 500; }
-    .wf-code-content .c-com { color: #64748b; font-style: italic; }
-
-    .wf-cursor {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 700;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .wf-editor-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 14px;
-      background: var(--bg-panel-elevated);
-      border-top: 1px solid var(--line);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .agent-bubble {
-      color: var(--accent);
-      background: rgba(94, 234, 212, 0.1);
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid rgba(94, 234, 212, 0.2);
-    }
-
-    /* Live Preview Panel */
-    .wf-preview-panel {
-      background: var(--bg-panel);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .wf-tag {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--line);
-    }
-
-    .wf-tag.assembling {
-      background: rgba(251, 191, 36, 0.1);
-      border-color: rgba(251, 191, 36, 0.3);
-      color: #fbbf24;
-    }
-
-    .wf-tag.live {
-      background: rgba(94, 234, 212, 0.1);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .wf-assembly-box {
-      padding: 20px;
-      flex-grow: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      min-height: 270px;
-    }
-
-    /* Skeleton Placeholder */
-    .wf-skeleton {
+    .telemetry-wave-svg {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: opacity 0.4s ease;
+      height: 28px;
+      display: block;
+      overflow: visible;
     }
 
-    .wf-skeleton.fade-out {
-      opacity: 0;
-      pointer-events: none;
-      position: absolute;
-    }
-
-    .skel-bar {
-      height: 18px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #182230 25%, #243246 50%, #182230 75%);
-      background-size: 200% 100%;
-      animation: skelShimmer 2s infinite;
-    }
-
-    .skel-title { width: 60%; height: 22px; }
-
-    .skel-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .skel-card {
-      height: 58px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #161f2c 25%, #202d3f 50%, #161f2c 75%);
-      background-size: 200% 100%;
-      animation: skelShimmer 2s infinite;
-    }
-
-    .skel-gauge {
-      height: 90px;
-      border-radius: 8px;
-      background: linear-gradient(90deg, #141c28 25%, #1e2a3c 50%, #141c28 75%);
-      background-size: 200% 100%;
-      animation: skelShimmer 2s infinite;
-    }
-
-    .skel-text {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 4px;
-    }
-
-    @keyframes skelShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* Live Assembled Component Card */
-    .wf-live-card {
-      width: 100%;
-      background: var(--bg-subtle);
-      border: 1px solid var(--line-highlight);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      opacity: 0;
-      transform: scale(0.96) translateY(8px);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .wf-live-card.assembled {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      border-color: rgba(94, 234, 212, 0.4);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(94, 234, 212, 0.12);
-    }
-
-    .live-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .live-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .live-indicator {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      animation: pulse 1.6s infinite;
-    }
-
-    .badge-status-ok {
-      font-size: 10.5px;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.1);
-      padding: 2px 7px;
-      border-radius: 4px;
-      border: 1px solid rgba(74, 222, 128, 0.25);
-    }
-
-    /* Circular SVG Gauge */
-    .live-gauge-wrap {
-      position: relative;
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 14px;
-    }
-
-    .gauge-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .gauge-bg {
-      fill: none;
-      stroke: var(--line-highlight);
-      stroke-width: 8;
-    }
-
-    .gauge-fill {
+    .telemetry-wave-path {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 8;
+      stroke-width: 1.6;
       stroke-linecap: round;
-      stroke-dasharray: 264;
-      stroke-dashoffset: 264;
-      transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-      filter: drop-shadow(0 0 6px var(--accent-glow));
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: telemetryDraw 3.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
     }
 
-    .gauge-fill.charged {
-      stroke-dashoffset: 14; /* ~95% full */
+    .telemetry-wave-path.secondary {
+      stroke: var(--accent-cyan);
+      stroke-width: 1.1;
+      opacity: 0.65;
+      animation-duration: 4.2s;
+      animation-delay: 0.4s;
     }
 
-    .gauge-val {
+    @keyframes telemetryDraw {
+      0% {
+        stroke-dashoffset: 420;
+        opacity: 0.4;
+      }
+      65% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -420;
+        opacity: 0.35;
+      }
+    }
+
+    /* Scroll-linked Experience timeline progress track */
+    .timeline {
+      position: relative;
+    }
+
+    .timeline-progress-track {
       position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-cyan));
+      transform: scaleY(var(--timeline-progress, 0));
+      transform-origin: top center;
+      transition: transform 0.12s linear;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .gauge-val .num {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1;
-    }
-
-    .gauge-val .lbl {
-      font-size: 9px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .live-card-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .metric-mini {
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-    }
-
-    .metric-mini .lbl {
-      font-size: 9.5px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .metric-mini .val {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-
-    .text-ok { color: var(--accent); }
-
-    .live-card-footer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--accent);
-      background: rgba(94, 234, 212, 0.06);
-      padding: 6px 10px;
-      border-radius: 4px;
-      border: 1px solid rgba(94, 234, 212, 0.18);
-    }
-
-    .dot-live {
-      font-size: 10px;
-      color: var(--accent);
-    }
-
-    /* Terminal Console */
-    .wf-console {
-      background: #080b0f;
-      border-top: 1px solid var(--line);
-      padding: 10px 14px;
-      min-height: 100px;
-      max-height: 120px;
-      overflow-y: auto;
-    }
-
-    .wf-console-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .wf-console-log {
-      font-size: 11px;
-      line-height: 1.6;
-      color: #94a3b8;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .console-entry {
-      opacity: 0;
-      transform: translateY(4px);
-      transition: all 0.25s ease;
-    }
-
-    .console-entry.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .console-entry .c-tag { color: var(--accent); }
-    .console-entry .c-pass { color: #4ade80; font-weight: 600; }
-
-    /* Studio Footer Bar */
-    .wf-studio-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: var(--bg-panel-elevated);
-      border-top: 1px solid var(--line);
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .wf-footer-info {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .wf-footer-info span:first-child {
-      color: var(--accent);
-    }
-
-    /* Studio Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .wf-studio-body {
-        grid-template-columns: 180px 1fr;
-      }
-      .wf-preview-panel {
-        grid-column: span 2;
-        border-top: 1px solid var(--line);
-      }
+    /* Elevated hover polish on interactive cards */
+    .skill-category:hover,
+    .project-card:hover,
+    .achievement-card:hover,
+    .repo-card:hover,
+    .education-card:hover,
+    .contact-method-card:hover,
+    .timeline-card:hover {
+      border-color: rgba(94, 234, 212, 0.30);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     @media (max-width: 768px) {
-      .wf-studio-body {
-        grid-template-columns: 1fr;
+      .hero-orbit {
+        width: 360px;
+        height: 360px;
+        right: -120px;
+        opacity: 0.28;
       }
-      .wf-explorer {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
+      .hero-orbit-ring.ring-2 { inset: 46px; }
+      .hero-orbit-ring.ring-3 { inset: 96px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before,
+      .hero-orbit-ring,
+      .telemetry-wave-path,
+      .telemetry-hud-dot {
+        animation: none !important;
       }
-      .wf-editor {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
+
+      .telemetry-wave-path {
+        stroke-dashoffset: 0 !important;
       }
-      .wf-preview-panel {
-        grid-column: span 1;
-      }
-      .wf-code-view {
-        max-height: 220px;
-      }
-      .wf-titlebar {
-        padding: 10px 14px;
-      }
-      .wf-window-title {
-        display: none;
-      }
-      .wf-agent-ribbon {
-        justify-content: flex-start;
+
+      html.js-anim [data-reveal] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -2512,21 +2154,7 @@
 
 <body>
 
-  <!-- ═══════════════════════════════════════════
-       CINEMATIC BUILD ANIMATION OVERLAY
-  ═══════════════════════════════════════════ -->
-  <div id="build-intro" role="presentation" aria-hidden="true" title="Click or press Esc to skip">
-    <div class="intro-curtain-top"></div>
-    <div class="intro-curtain-bottom"></div>
-    <div class="intro-terminal" id="introTerminal">
-      <!-- Lines injected by JS -->
-    </div>
-    <div class="intro-logo-wrap" id="introLogo">
-      <span class="logo-dot-lg"></span>
-      rashad<span>.dev</span>
-    </div>
-    <div class="intro-skip-hint">Click or press Esc to skip</div>
-  </div>
+  <div id="scrollProgress" aria-hidden="true"></div>
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -2541,7 +2169,6 @@
       <div class="navlinks">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#workflow">Workflow</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#achievements">Achievements</a>
@@ -2581,12 +2208,11 @@
     </div>
     <a href="#about" class="drawer-link">01. About</a>
     <a href="#skills" class="drawer-link">02. Skills</a>
-    <a href="#workflow" class="drawer-link">03. Workflow</a>
-    <a href="#experience" class="drawer-link">04. Experience</a>
-    <a href="#projects" class="drawer-link">05. Projects</a>
-    <a href="#achievements" class="drawer-link">06. Achievements</a>
-    <a href="#education" class="drawer-link">07. Education</a>
-    <a href="#contact" class="drawer-link">08. Contact</a>
+    <a href="#experience" class="drawer-link">03. Experience</a>
+    <a href="#projects" class="drawer-link">04. Projects</a>
+    <a href="#achievements" class="drawer-link">05. Achievements</a>
+    <a href="#education" class="drawer-link">06. Education</a>
+    <a href="#contact" class="drawer-link">07. Contact</a>
     <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
       <a href="assets/resume/Mohamed_Rashad_Resume.pdf" download="Mohamed_Rashad_Resume.pdf" class="btn btn-outline" id="drawerResumeBtn" style="width:100%;text-align:center;">Download Resume</a>
       <a href="#contact" class="btn btn-primary drawer-link" style="width:100%;text-align:center;">Get in Touch</a>
@@ -2597,6 +2223,11 @@
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="hero-orbit-ring"></div>
+        <div class="hero-orbit-ring ring-2"></div>
+        <div class="hero-orbit-ring ring-3"></div>
+      </div>
       <canvas id="graph" role="img"
         aria-label="Interactive graph traversal algorithm visualization running in real time"></canvas>
 
@@ -2918,230 +2549,17 @@
       </div>
     </section>
 
-    <!-- AGENTIC WORKFLOW SECTION -->
-    <section id="workflow" class="workflow-section">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">03 / Agentic Software Synthesis</div>
-          <h2>AI-Assisted Engineering Build Simulator</h2>
-          <p>Watch autonomous AI agents collaborate in real time — planning architecture, generating code, structuring file systems, assembling UI components, and validating telemetry models.</p>
-        </div>
-
-        <div class="workflow-disclaimer">
-          Visual simulation of an autonomous AI agent development cycle
-        </div>
-
-        <!-- The Studio Workspace -->
-        <div class="wf-studio" id="wfStudio">
-          <!-- Studio Titlebar -->
-          <div class="wf-titlebar">
-            <div class="wf-window-controls">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-            </div>
-            <div class="wf-window-title mono">aerosim-telemetry-twin — agent-workspace</div>
-            <div class="wf-stage-pill" id="wfStagePill">
-              <span class="pill-dot"></span>
-              <span id="wfStageText">STAGE 1: PLANNING &amp; ARCHITECTURE</span>
-            </div>
-          </div>
-
-          <!-- Active Agent Ribbon -->
-          <div class="wf-agent-ribbon" id="wfAgentRibbon">
-            <div class="wf-ribbon-agent active" id="wf-ribbon-planner">
-              <span class="agent-dot"></span>
-              <span class="agent-name">Planner</span>
-              <span class="agent-task">Architecture</span>
-            </div>
-            <div class="wf-ribbon-arrow">→</div>
-            <div class="wf-ribbon-agent" id="wf-ribbon-researcher">
-              <span class="agent-dot"></span>
-              <span class="agent-name">Researcher</span>
-              <span class="agent-task">Telemetry Specs</span>
-            </div>
-            <div class="wf-ribbon-arrow">→</div>
-            <div class="wf-ribbon-agent" id="wf-ribbon-developer">
-              <span class="agent-dot"></span>
-              <span class="agent-name">Developer</span>
-              <span class="agent-task">Code Synthesis</span>
-            </div>
-            <div class="wf-ribbon-arrow">→</div>
-            <div class="wf-ribbon-agent" id="wf-ribbon-tester">
-              <span class="agent-dot"></span>
-              <span class="agent-name">Tester</span>
-              <span class="agent-task">111 Assertions</span>
-            </div>
-            <div class="wf-ribbon-arrow">→</div>
-            <div class="wf-ribbon-agent" id="wf-ribbon-reviewer">
-              <span class="agent-dot"></span>
-              <span class="agent-name">Reviewer</span>
-              <span class="agent-task">Verification</span>
-            </div>
-          </div>
-
-          <!-- Studio Main Body Grid -->
-          <div class="wf-studio-body">
-            
-            <!-- 1. Left: File Explorer -->
-            <div class="wf-explorer" id="wfExplorer">
-              <div class="wf-panel-header mono">
-                <span>EXPLORER: AEROSIM</span>
-                <span style="color:var(--accent);">GIT:SYNC</span>
-              </div>
-              <div class="wf-file-tree">
-                <div class="wf-tree-folder open">
-                  <span class="tree-icon">▾ 📁</span> <span class="folder-name">src</span>
-                  <div class="wf-folder-contents">
-                    <div class="wf-tree-file" id="wfFile1">
-                      <span class="file-icon">📄</span> <span>aero_physics.py</span>
-                    </div>
-                    <div class="wf-tree-file" id="wfFile2">
-                      <span class="file-icon">⚛️</span> <span>TwinMonitor.tsx</span>
-                    </div>
-                    <div class="wf-tree-file" id="wfFile3">
-                      <span class="file-icon">🎨</span> <span>telemetry.css</span>
-                    </div>
-                    <div class="wf-tree-file" id="wfFile4">
-                      <span class="file-icon">🧪</span> <span>test_degradation.py</span>
-                    </div>
-                    <div class="wf-tree-file" id="wfFile5">
-                      <span class="file-icon">📦</span> <span>bundle.esm.js</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="wf-git-badge mono">
-                <span>⎇ feature/telemetry-twin</span> · <span id="wfGitStatus">initializing...</span>
-              </div>
-            </div>
-
-            <!-- 2. Center: Code Editor -->
-            <div class="wf-editor" id="wfEditor">
-              <div class="wf-editor-tabs">
-                <div class="wf-tab active">
-                  <span class="tab-icon">⚛️</span> TwinMonitor.tsx
-                </div>
-                <div class="wf-tab inactive">
-                  <span class="tab-icon">📄</span> aero_physics.py
-                </div>
-              </div>
-              <div class="wf-code-view">
-                <div class="wf-line-numbers" id="wfLineNums">
-                  1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12
-                </div>
-                <pre class="wf-code-content mono" id="wfCodeContent"><code id="wfCodeTyping"></code><span class="wf-cursor" id="wfCursor">|</span></pre>
-              </div>
-              <div class="wf-editor-status mono">
-                <span>TypeScript JSX</span>
-                <span>UTF-8</span>
-                <span id="wfAgentBubble" class="agent-bubble">Planner active</span>
-              </div>
-            </div>
-
-            <!-- 3. Right: Live Component Assembly & Test Suite -->
-            <div class="wf-preview-panel" id="wfPreviewPanel">
-              <div class="wf-panel-header mono">
-                <span>LIVE COMPONENT PREVIEW</span>
-                <span id="wfPreviewTag" class="wf-tag assembling">ASSEMBLING...</span>
-              </div>
-
-              <!-- Component Wireframe / Skeleton state -->
-              <div class="wf-assembly-box" id="wfAssemblyBox">
-                <!-- Skeleton Wireframe -->
-                <div class="wf-skeleton" id="wfSkeleton">
-                  <div class="skel-bar skel-title"></div>
-                  <div class="skel-row">
-                    <div class="skel-card"></div>
-                    <div class="skel-card"></div>
-                  </div>
-                  <div class="skel-gauge"></div>
-                  <div class="skel-text mono">Generating real-time telemetry widget...</div>
-                </div>
-
-                <!-- Final Assembled Component -->
-                <div class="wf-live-card" id="wfLiveCard">
-                  <div class="live-card-head">
-                    <div class="live-card-meta">
-                      <span class="live-indicator"></span>
-                      <span class="mono">AEROSIM // TURBINE STAGE 4</span>
-                    </div>
-                    <span class="badge-status-ok mono">HEALTH: 98.6%</span>
-                  </div>
-
-                  <div class="live-gauge-wrap">
-                    <svg class="gauge-svg" viewBox="0 0 100 100">
-                      <circle class="gauge-bg" cx="50" cy="50" r="42" />
-                      <circle class="gauge-fill" id="wfGaugeFill" cx="50" cy="50" r="42" />
-                    </svg>
-                    <div class="gauge-val">
-                      <span class="num mono">1,420</span>
-                      <span class="lbl mono">RUL (HOURS)</span>
-                    </div>
-                  </div>
-
-                  <div class="live-card-metrics">
-                    <div class="metric-mini">
-                      <div class="lbl mono">THERMAL STRAIN</div>
-                      <div class="val text-ok mono">0.0018 ε (PASS)</div>
-                    </div>
-                    <div class="metric-mini">
-                      <div class="lbl mono">CRACK PROPAGATION</div>
-                      <div class="val text-ok mono">&lt; 0.02 mm (OK)</div>
-                    </div>
-                  </div>
-
-                  <div class="live-card-footer mono">
-                    <span class="dot-live">●</span>
-                    <span>TWIN SIMULATION VERIFIED · PRODUCTION READY</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Test & Verification Console -->
-              <div class="wf-console" id="wfConsole">
-                <div class="wf-console-header mono">
-                  <span>TERMINAL // VERIFICATION LOG</span>
-                  <span id="wfTestCount">0/4</span>
-                </div>
-                <div class="wf-console-log mono" id="wfConsoleLog">
-                  <!-- Injected lines -->
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Bottom Control Bar -->
-          <div class="wf-studio-footer">
-            <div class="wf-footer-info mono">
-              <span>● Autonomous Multi-Agent Synthesis</span>
-              <span class="divider">·</span>
-              <span id="wfBuildSummary">Workspace active</span>
-            </div>
-            <button class="btn btn-primary btn-sm" id="wfReplayBtn" onclick="replayBuildAnimation()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.86"/>
-              </svg>
-              Replay Build Animation
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- EXPERIENCE SECTION -->
     <section id="experience">      <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">04 / Experience &amp; Internships</div>
+          <div class="section-kicker">03 / Experience &amp; Internships</div>
           <h2>Practical industry training and technical experience.</h2>
           <p>Real-world application of machine learning pipelines, dataset manipulation, and engineering problem
             solving.</p>
         </div>
 
         <div class="timeline">
+          <div class="timeline-progress-track" aria-hidden="true"></div>
           <!-- Aspirasys / IBM Generative Engineering Internship -->
           <div class="timeline-item">
             <div class="timeline-dot"></div>
@@ -3234,7 +2652,7 @@
     <section id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">05 / Featured Projects</div>
+          <div class="section-kicker">04 / Featured Projects</div>
           <h2>Production systems, machine learning models, and algorithmic suites.</h2>
           <p>Deep-dive into my principal engineering work, problem formulations, and technical architectures.</p>
         </div>
@@ -3247,6 +2665,16 @@
               <span class="project-badge-overlay">★ BUILDX HACKATHON 2026</span>
               <img src="assets/projects/aerosim-hero.png"
                 alt="AeroSim Digital Twin 3D Component Failure Prediction Dashboard" loading="lazy">
+              <div class="aerosim-telemetry-hud" aria-hidden="true">
+                <div class="telemetry-hud-top">
+                  <span class="telemetry-hud-status"><span class="telemetry-hud-dot"></span>DIGITAL TWIN TELEMETRY</span>
+                  <span>PARIS-ERDOGAN · STAGE A/B</span>
+                </div>
+                <svg class="telemetry-wave-svg" viewBox="0 0 360 28" preserveAspectRatio="none">
+                  <path class="telemetry-wave-path secondary" d="M0,18 Q25,8 50,17 T100,15 T150,12 T200,19 T250,10 T300,16 T360,12" />
+                  <path class="telemetry-wave-path" d="M0,20 C24,20 32,6 54,14 C76,22 92,8 118,13 C144,18 164,5 190,14 C216,23 238,7 266,12 C294,17 322,6 360,11" />
+                </svg>
+              </div>
             </div>
             <div class="project-content">
               <div>
@@ -3470,7 +2898,7 @@
     <section id="achievements">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">06 / Milestones &amp; Recognition</div>
+          <div class="section-kicker">05 / Milestones &amp; Recognition</div>
           <h2>Competitive hackathon participation and technical certifications.</h2>
           <p>Verified technical events, intensive hackathons, and institutional credentials.</p>
         </div>
@@ -3542,7 +2970,7 @@
     <section id="github">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">07 / Code &amp; Repositories</div>
+          <div class="section-kicker">06 / Code &amp; Repositories</div>
           <h2>Live GitHub activity and open-source codebases.</h2>
           <p>Public code repositories, commit activity, and software implementations.</p>
         </div>
@@ -3638,7 +3066,7 @@
     <section id="education">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">08 / Education</div>
+          <div class="section-kicker">07 / Education</div>
           <h2>Academic foundation and technical curriculum.</h2>
           <p>Formal higher education in computer science, machine learning, and mathematical foundations.</p>
         </div>
@@ -3704,7 +3132,7 @@
     <section id="contact" class="contact">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">09 / Direct Communication</div>
+          <div class="section-kicker">08 / Direct Communication</div>
           <h2>Have an interesting idea or opportunity?<br>Let's connect.</h2>
           <p>Whether you're looking for an engineering intern, exploring a collaborative project, or want to review my code,
             my inbox is open.</p>
@@ -3939,99 +3367,6 @@
     }
 
     /* ═════════════════════════════════════════════════════
-       1. CINEMATIC BUILD ANIMATION
-    ═════════════════════════════════════════════════════ */
-    (function () {
-      const intro = document.getElementById('build-intro');
-      const terminal = document.getElementById('introTerminal');
-      const logoWrap = document.getElementById('introLogo');
-      if (!intro || !terminal) return;
-
-      let introPlayed = false;
-      try {
-        introPlayed = !!sessionStorage.getItem('introPlayed');
-      } catch (e) {
-        introPlayed = false;
-      }
-
-      // Skip if reduced motion or already seen this session
-      if (prefersReducedMotion || introPlayed) {
-        intro.classList.add('hidden');
-        document.body.style.overflow = '';
-        return;
-      }
-
-      // Freeze scroll while intro plays
-      document.body.style.overflow = 'hidden';
-
-      const lines = [
-        { prompt: '$', cls: '', text: 'initialising portfolio v2.0...' },
-        { prompt: '>', cls: 'text-dim', text: 'loading modules: lenis · canvas · workflow-engine' },
-        { prompt: '>', cls: 'text-dim', text: 'compiling 15 algorithms · digital twins · ML stack' },
-        { prompt: '✓', cls: 'text-ok',  text: 'build complete — no errors, no warnings' },
-        { prompt: '>', cls: 'text-dim', text: 'mounting hero section...' },
-      ];
-
-      let idx = 0;
-      let lineTimer = null;
-      let exitTimer = null;
-      let hardSafetyTimer = null;
-      let exited = false;
-
-      function exitIntro() {
-        if (exited) return;
-        exited = true;
-        if (lineTimer) clearTimeout(lineTimer);
-        if (exitTimer) clearTimeout(exitTimer);
-        if (hardSafetyTimer) clearTimeout(hardSafetyTimer);
-
-        intro.classList.add('exiting');
-        setTimeout(() => {
-          intro.classList.add('hidden');
-          document.body.style.overflow = '';
-          try {
-            sessionStorage.setItem('introPlayed', '1');
-          } catch (e) {}
-        }, 550);
-      }
-
-      function showNextLine() {
-        if (exited) return;
-        if (idx >= lines.length) {
-          exitTimer = setTimeout(() => {
-            if (logoWrap) logoWrap.classList.add('visible');
-            exitTimer = setTimeout(exitIntro, 480);
-          }, 140);
-          return;
-        }
-        const { prompt, cls, text } = lines[idx++];
-        const el = document.createElement('div');
-        el.className = 'intro-line';
-        el.innerHTML = '<span class="prompt">' + prompt + '</span><span class="' + cls + '">' + text + '</span>';
-        terminal.appendChild(el);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => el.classList.add('visible'));
-        });
-        lineTimer = setTimeout(showNextLine, idx === 1 ? 160 : 200);
-      }
-
-      // Allow visitor to dismiss/skip immediately
-      intro.addEventListener('click', exitIntro);
-      window.addEventListener('keydown', function onIntroKey(e) {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-          exitIntro();
-          window.removeEventListener('keydown', onIntroKey);
-        }
-      });
-
-      // Hard safety timer: dismiss after 3s under any circumstance
-      hardSafetyTimer = setTimeout(exitIntro, 3000);
-
-      // Start after minimal delay
-      lineTimer = setTimeout(showNextLine, 80);
-    })();
-
-    /* ═════════════════════════════════════════════════════
        2. HERO GRAPH CANVAS: Nodes + BFS-Style Traversal
     ═════════════════════════════════════════════════════ */
     (function () {
@@ -4040,6 +3375,19 @@
       const ctx = canvas.getContext('2d');
       const hero = document.querySelector('.hero');
       let w, h, nodes = [], edges = [], adj = [];
+      let pointer = { x: -9999, y: -9999, active: false };
+
+      if (hero && !prefersReducedMotion) {
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+        }, { passive: true });
+        hero.addEventListener('mouseleave', () => {
+          pointer.active = false;
+        });
+      }
 
       function resize() {
         w = canvas.width = hero.offsetWidth;
@@ -4118,23 +3466,40 @@
           ctx.stroke();
         });
 
-        // Draw nodes
+        // Draw nodes & subtle pointer proximity links
         nodes.forEach((n, i) => {
           const lit = activeSet.has(i);
+          let nearPointer = false;
+          if (pointer.active) {
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 170) {
+              nearPointer = true;
+              const alpha = (1 - dist / 170) * 0.35;
+              ctx.strokeStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+          }
+
           ctx.beginPath();
-          ctx.arc(n.x, n.y, lit ? 4.5 : 3, 0, Math.PI * 2);
-          ctx.fillStyle = lit ? '#5eead4' : 'rgba(130, 146, 162, 0.45)';
+          ctx.arc(n.x, n.y, lit ? 4.5 : (nearPointer ? 4 : 3), 0, Math.PI * 2);
+          ctx.fillStyle = lit ? '#5eead4' : (nearPointer ? '#38bdf8' : 'rgba(130, 146, 162, 0.45)');
           ctx.fill();
 
-          if (lit) {
-            ctx.shadowColor = '#5eead4';
+          if (lit || nearPointer) {
+            ctx.shadowColor = lit ? '#5eead4' : '#38bdf8';
             ctx.shadowBlur = 8;
             ctx.fill();
             ctx.shadowBlur = 0;
           }
 
           ctx.font = '11px "JetBrains Mono", monospace';
-          ctx.fillStyle = lit ? 'rgba(240, 244, 248, 0.9)' : 'rgba(130, 146, 162, 0.35)';
+          ctx.fillStyle = (lit || nearPointer) ? 'rgba(240, 244, 248, 0.9)' : 'rgba(130, 146, 162, 0.35)';
           ctx.fillText(n.label, n.x + 8, n.y - 8);
         });
 
@@ -4146,7 +3511,9 @@
           buildGraph();
           startBFS();
         }
-        requestAnimationFrame(draw);
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(draw);
+        }
       }
       draw();
     })();
@@ -4477,353 +3844,164 @@
     })();
 
     /* ═════════════════════════════════════════════════════
-       10. AGENTIC BUILD ANIMATION (STUDIO SIMULATOR)
+       10. HERO WORD REVEAL, HEADER SCROLL & SCROLL REVEALS
     ═════════════════════════════════════════════════════ */
-    (function () {
-      const agents = ['planner', 'researcher', 'developer', 'tester', 'reviewer'];
+    (function initPortfolioAnimations() {
+      const nav = document.querySelector('nav');
+      const scrollProgress = document.getElementById('scrollProgress');
+      const heroSection = document.querySelector('.hero');
+      const heroOrbit = document.querySelector('.hero-orbit');
+      const graphCanvas = document.getElementById('graph');
+      const timeline = document.querySelector('.timeline');
 
-      const codeLines = [
-        '<span class="c-com">// AeroSim Digital Twin: Telemetry Integration</span>',
-        '<span class="c-kw">import</span> { <span class="c-fn">useSensorStream</span> } <span class="c-kw">from</span> <span class="c-str">"./aero_physics"</span>;',
-        '',
-        '<span class="c-kw">export const</span> <span class="c-fn">TwinMonitor</span> = ({ <span class="c-acc">stageId</span> }: <span class="c-acc">Props</span>) =&gt; {',
-        '  <span class="c-kw">const</span> { thermalStrain, fatigue } = <span class="c-fn">useSensorStream</span>(stageId);',
-        '  <span class="c-kw">const</span> rulHours = <span class="c-fn">computeRUL</span>(thermalStrain, fatigue);',
-        '',
-        '  <span class="c-kw">return</span> (',
-        '    &lt;<span class="c-acc">TelemetryCard</span>',
-        '      <span class="c-acc">component</span>=<span class="c-str">"Turbine Blade #4"</span>',
-        '      <span class="c-acc">rul</span>={rulHours} <span class="c-acc">status</span>=<span class="c-str">"OPTIMAL"</span>',
-        '    /&gt;',
-        '  );',
-        '};'
+      function updateScrollEffects() {
+        const y = window.pageYOffset || window.scrollY || 0;
+        if (nav) {
+          nav.classList.toggle('nav-scrolled', y > 24);
+        }
+
+        // Scroll progress hairline
+        if (scrollProgress) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+          scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+
+        if (prefersReducedMotion) return;
+
+        // Subtle scroll-linked parallax on desktop Hero background layers
+        if (window.innerWidth >= 768 && heroSection) {
+          const heroH = heroSection.offsetHeight || 800;
+          const clampedY = Math.min(y, heroH);
+          if (heroOrbit) {
+            heroOrbit.style.transform = 'translateY(calc(-50% + ' + (clampedY * 0.14).toFixed(1) + 'px))';
+          }
+          if (graphCanvas) {
+            graphCanvas.style.transform = 'translate3d(0, ' + (clampedY * 0.08).toFixed(1) + 'px, 0)';
+          }
+        }
+
+        // Scroll-linked Experience timeline progress track
+        if (timeline) {
+          const rect = timeline.getBoundingClientRect();
+          const viewH = window.innerHeight || 800;
+          const start = viewH * 0.78;
+          const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(rect.height, 1)));
+          timeline.style.setProperty('--timeline-progress', progress.toFixed(3));
+        }
+      }
+
+      if (lenis) {
+        lenis.on('scroll', updateScrollEffects);
+      } else {
+        window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      }
+      updateScrollEffects();
+
+      if (prefersReducedMotion) return;
+
+      // Interactive cursor spotlight on desktop cards
+      document.querySelectorAll('.skill-category, .project-card, .achievement-card, .repo-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+
+      // Word-by-word reveal on Hero H1 (preserves <br> and .gradient-text)
+      const heroTitle = document.querySelector('.hero h1');
+      if (heroTitle) {
+        const accessibleTitle = (heroTitle.innerText || heroTitle.textContent).replace(/\s+/g, ' ').trim();
+        heroTitle.setAttribute('aria-label', accessibleTitle);
+        let wordIndex = 0;
+
+        function wrapWordsInNode(node) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const parts = node.textContent.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            parts.forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const mask = document.createElement('span');
+                mask.className = 'hero-word-mask';
+                mask.setAttribute('aria-hidden', 'true');
+                const word = document.createElement('span');
+                word.className = 'hero-word';
+                word.style.setProperty('--word-i', wordIndex++);
+                word.textContent = part;
+                mask.appendChild(word);
+                frag.appendChild(mask);
+              }
+            });
+            return frag;
+          }
+          if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+            const clone = node.cloneNode(false);
+            Array.from(node.childNodes).forEach(child => {
+              clone.appendChild(wrapWordsInNode(child));
+            });
+            return clone;
+          }
+          return node.cloneNode(true);
+        }
+
+        const newContent = document.createDocumentFragment();
+        Array.from(heroTitle.childNodes).forEach(child => {
+          newContent.appendChild(wrapWordsInNode(child));
+        });
+        heroTitle.innerHTML = '';
+        heroTitle.appendChild(newContent);
+      }
+
+      // Register scroll-reveal targets with clean staggered delays
+      const revealGroups = [
+        { selector: '.section-head', stagger: 0 },
+        { selector: '#about .about-story, #about .spec-sheet', stagger: 120 },
+        { selector: '#about .spec-row', stagger: 55 },
+        { selector: '#skills .skill-category', stagger: 75 },
+        { selector: '#experience .timeline-item', stagger: 110 },
+        { selector: '#projects .project-card', stagger: 90 },
+        { selector: '#achievements .achievement-card', stagger: 95 },
+        { selector: '#github .github-box, #github .repo-card', stagger: 80 },
+        { selector: '#education .education-card', stagger: 110 },
+        { selector: '#contact .contact-info, #contact .contact-form', stagger: 120 },
+        { selector: '#contact .contact-method-card', stagger: 70 }
       ];
 
-      let buildRunning = false;
-      let buildTimeouts = [];
-
-      function clearBuildTimeouts() {
-        buildTimeouts.forEach(t => clearTimeout(t));
-        buildTimeouts = [];
-      }
-
-      function setAgentRibbon(activeId) {
-        agents.forEach(id => {
-          const el = document.getElementById('wf-ribbon-' + id);
-          if (!el) return;
-          el.classList.remove('active', 'done');
-          if (id === activeId) {
-            el.classList.add('active');
-          } else {
-            const activeIdx = agents.indexOf(activeId);
-            const myIdx = agents.indexOf(id);
-            if (activeIdx > -1 && myIdx < activeIdx) {
-              el.classList.add('done');
-            }
+      const revealTargets = [];
+      revealGroups.forEach(({ selector, stagger }) => {
+        const els = document.querySelectorAll(selector);
+        els.forEach((el, idx) => {
+          el.setAttribute('data-reveal', '');
+          if (stagger > 0) {
+            el.style.setProperty('--reveal-delay', Math.min(idx * stagger, 360) + 'ms');
           }
+          revealTargets.push(el);
         });
-      }
+      });
 
-      function addConsoleEntry(tag, text, isPass) {
-        const consoleLog = document.getElementById('wfConsoleLog');
-        if (!consoleLog) return;
-        const entry = document.createElement('div');
-        entry.className = 'console-entry';
-        const tagSpan = tag ? `<span class="c-tag">[${tag}]</span> ` : '';
-        const passSpan = isPass ? `<span class="c-pass">${text}</span>` : text;
-        entry.innerHTML = `${tagSpan}${passSpan}`;
-        consoleLog.appendChild(entry);
-        requestAnimationFrame(() => requestAnimationFrame(() => entry.classList.add('visible')));
-        consoleLog.scrollTop = consoleLog.scrollHeight;
-      }
-
-      function resetStudio() {
-        // Reset ribbon
-        setAgentRibbon('planner');
-
-        // Reset stage text & summary
-        const stagePillText = document.getElementById('wfStageText');
-        if (stagePillText) stagePillText.textContent = 'STAGE 1: PLANNING & ARCHITECTURE';
-        const bubble = document.getElementById('wfAgentBubble');
-        if (bubble) bubble.textContent = 'Planner active';
-        const summary = document.getElementById('wfBuildSummary');
-        if (summary) summary.textContent = 'Planner: Decomposing architecture...';
-        const gitStatus = document.getElementById('wfGitStatus');
-        if (gitStatus) gitStatus.textContent = 'planning...';
-
-        // Reset files in explorer
-        for (let i = 1; i <= 5; i++) {
-          const f = document.getElementById('wfFile' + i);
-          if (f) f.classList.remove('visible', 'active-file');
-        }
-
-        // Reset code editor
-        const codeTyping = document.getElementById('wfCodeTyping');
-        if (codeTyping) codeTyping.innerHTML = '';
-        const lineNums = document.getElementById('wfLineNums');
-        if (lineNums) lineNums.innerHTML = '1';
-
-        // Reset preview
-        const skeleton = document.getElementById('wfSkeleton');
-        if (skeleton) skeleton.classList.remove('fade-out');
-        const liveCard = document.getElementById('wfLiveCard');
-        if (liveCard) liveCard.classList.remove('assembled');
-        const gaugeFill = document.getElementById('wfGaugeFill');
-        if (gaugeFill) gaugeFill.classList.remove('charged');
-        const previewTag = document.getElementById('wfPreviewTag');
-        if (previewTag) {
-          previewTag.className = 'wf-tag assembling';
-          previewTag.textContent = 'ASSEMBLING...';
-        }
-
-        // Reset console
-        const consoleLog = document.getElementById('wfConsoleLog');
-        if (consoleLog) consoleLog.innerHTML = '';
-        const testCount = document.getElementById('wfTestCount');
-        if (testCount) testCount.textContent = '0/4';
-      }
-
-      function setReducedMotionState() {
-        // Mark all agents done
-        agents.forEach(id => {
-          const el = document.getElementById('wf-ribbon-' + id);
-          if (el) el.classList.add('done');
-        });
-        const stagePillText = document.getElementById('wfStageText');
-        if (stagePillText) stagePillText.textContent = '✓ BUILD COMPLETE · ALL AGENTS VERIFIED';
-        const bubble = document.getElementById('wfAgentBubble');
-        if (bubble) bubble.textContent = 'Reviewer: Approved';
-        const summary = document.getElementById('wfBuildSummary');
-        if (summary) summary.textContent = '✓ AeroSim digital twin assembled & validated';
-        const gitStatus = document.getElementById('wfGitStatus');
-        if (gitStatus) gitStatus.textContent = '5 files staged';
-
-        // Show all files
-        for (let i = 1; i <= 5; i++) {
-          const f = document.getElementById('wfFile' + i);
-          if (f) f.classList.add('visible');
-        }
-        const file2 = document.getElementById('wfFile2');
-        if (file2) file2.classList.add('active-file');
-
-        // Full code
-        const codeTyping = document.getElementById('wfCodeTyping');
-        if (codeTyping) codeTyping.innerHTML = codeLines.join('\n');
-        const lineNums = document.getElementById('wfLineNums');
-        if (lineNums) {
-          lineNums.innerHTML = Array.from({ length: codeLines.length }, (_, i) => i + 1).join('<br>');
-        }
-
-        // Assembled component
-        const skeleton = document.getElementById('wfSkeleton');
-        if (skeleton) skeleton.classList.add('fade-out');
-        const liveCard = document.getElementById('wfLiveCard');
-        if (liveCard) liveCard.classList.add('assembled');
-        const gaugeFill = document.getElementById('wfGaugeFill');
-        if (gaugeFill) gaugeFill.classList.add('charged');
-        const previewTag = document.getElementById('wfPreviewTag');
-        if (previewTag) {
-          previewTag.className = 'wf-tag live';
-          previewTag.textContent = '● LIVE · VERIFIED';
-        }
-
-        // Console lines
-        addConsoleEntry('PLANNER', 'Defined module specs: aero_physics.py, TwinMonitor.tsx');
-        addConsoleEntry('RESEARCHER', 'Loaded telemetry dataset & Paris-Erdogan formulas');
-        addConsoleEntry('DEV', 'Synthesized component & reactive telemetry state');
-        addConsoleEntry('TEST', '✓ 111/111 unit & physics assertions passed (0.42s)', true);
-        addConsoleEntry('REVIEWER', 'Verification approved. Production twin ready.', true);
-        const testCount = document.getElementById('wfTestCount');
-        if (testCount) testCount.textContent = '4/4';
-      }
-
-      function runBuildAnimation() {
-        if (buildRunning) return;
-        buildRunning = true;
-        resetStudio();
-
-        if (prefersReducedMotion) {
-          setReducedMotionState();
-          buildRunning = false;
-          return;
-        }
-
-        const stagePillText = document.getElementById('wfStageText');
-        const bubble = document.getElementById('wfAgentBubble');
-        const summary = document.getElementById('wfBuildSummary');
-        const gitStatus = document.getElementById('wfGitStatus');
-        const testCount = document.getElementById('wfTestCount');
-
-        // ─────────────────────────────────────────────
-        // STAGE 1: PLANNER (0.0s - 1.4s)
-        // ─────────────────────────────────────────────
-        setAgentRibbon('planner');
-        if (stagePillText) stagePillText.textContent = 'STAGE 1: PLANNING & ARCHITECTURE';
-        if (bubble) bubble.textContent = 'Planner: Scaffolding project';
-        if (summary) summary.textContent = 'Planner: Decomposing architecture & physics boundaries';
-        if (gitStatus) gitStatus.textContent = 'branch: feature/aerosim-twin';
-
-        buildTimeouts.push(setTimeout(() => {
-          const f1 = document.getElementById('wfFile1');
-          if (f1) f1.classList.add('visible');
-          addConsoleEntry('PLANNER', 'Scaffolded workspace & defined physics model boundaries');
-        }, 500));
-
-        // ─────────────────────────────────────────────
-        // STAGE 2: RESEARCHER (1.4s - 2.8s)
-        // ─────────────────────────────────────────────
-        buildTimeouts.push(setTimeout(() => {
-          setAgentRibbon('researcher');
-          if (stagePillText) stagePillText.textContent = 'STAGE 2: TELEMETRY & CONTEXT INGESTION';
-          if (bubble) bubble.textContent = 'Researcher: Querying degradation formulas';
-          if (summary) summary.textContent = 'Researcher: Loading telemetry specs & Paris-Erdogan formulas';
-
-          const f2 = document.getElementById('wfFile2');
-          const f3 = document.getElementById('wfFile3');
-          if (f2) f2.classList.add('visible');
-          if (f3) f3.classList.add('visible');
-
-          addConsoleEntry('RESEARCHER', 'Loaded Paris-Erdogan fatigue laws & sensor telemetry specs');
-        }, 1400));
-
-        // ─────────────────────────────────────────────
-        // STAGE 3: DEVELOPER - CODE TYPING (2.8s - 5.4s)
-        // ─────────────────────────────────────────────
-        buildTimeouts.push(setTimeout(() => {
-          setAgentRibbon('developer');
-          if (stagePillText) stagePillText.textContent = 'STAGE 3: REAL-TIME CODE SYNTHESIS';
-          if (bubble) bubble.textContent = 'Developer: Synthesizing TwinMonitor.tsx';
-          if (summary) summary.textContent = 'Developer: Writing TypeScript JSX & reactive state hooks';
-
-          const f2 = document.getElementById('wfFile2');
-          if (f2) f2.classList.add('active-file');
-          const f5 = document.getElementById('wfFile5');
-          if (f5) f5.classList.add('visible');
-
-          const codeTyping = document.getElementById('wfCodeTyping');
-          const lineNums = document.getElementById('wfLineNums');
-          let currentLine = 0;
-
-          function typeNextLine() {
-            if (currentLine >= codeLines.length) {
-              addConsoleEntry('DEV', 'Synthesized component logic & reactive telemetry state');
-              return;
-            }
-            if (codeTyping) {
-              const currentHtml = codeLines.slice(0, currentLine + 1).join('\n');
-              codeTyping.innerHTML = currentHtml;
-            }
-            if (lineNums) {
-              lineNums.innerHTML = Array.from({ length: currentLine + 1 }, (_, i) => i + 1).join('<br>');
-            }
-            currentLine++;
-            buildTimeouts.push(setTimeout(typeNextLine, 140));
-          }
-          typeNextLine();
-        }, 2800));
-
-        // ─────────────────────────────────────────────
-        // STAGE 4: COMPONENT ASSEMBLY & LIVE PREVIEW (5.4s - 7.0s)
-        // ─────────────────────────────────────────────
-        buildTimeouts.push(setTimeout(() => {
-          if (stagePillText) stagePillText.textContent = 'STAGE 4: COMPONENT ASSEMBLY';
-          if (bubble) bubble.textContent = 'Engine: Assembling telemetry UI';
-          if (summary) summary.textContent = 'Assembling UI components into live interactive preview';
-
-          const skeleton = document.getElementById('wfSkeleton');
-          if (skeleton) skeleton.classList.add('fade-out');
-
-          const liveCard = document.getElementById('wfLiveCard');
-          if (liveCard) liveCard.classList.add('assembled');
-
-          const previewTag = document.getElementById('wfPreviewTag');
-          if (previewTag) {
-            previewTag.className = 'wf-tag live';
-            previewTag.textContent = '● ASSEMBLED';
-          }
-
-          // Gauge fill animation
-          buildTimeouts.push(setTimeout(() => {
-            const gaugeFill = document.getElementById('wfGaugeFill');
-            if (gaugeFill) gaugeFill.classList.add('charged');
-          }, 200));
-
-          addConsoleEntry('BUILD', 'React component mounted · WebGL shader compiled');
-        }, 5400));
-
-        // ─────────────────────────────────────────────
-        // STAGE 5: TESTER & REVIEWER (7.0s - 8.6s)
-        // ─────────────────────────────────────────────
-        buildTimeouts.push(setTimeout(() => {
-          setAgentRibbon('tester');
-          if (stagePillText) stagePillText.textContent = 'STAGE 5: ASSERTIONS & VERIFICATION';
-          if (bubble) bubble.textContent = 'Tester: Running 111 physics assertions';
-          if (summary) summary.textContent = 'Tester: Executing Paris-Erdogan & ASTM E1049 unit tests';
-
-          const f4 = document.getElementById('wfFile4');
-          if (f4) f4.classList.add('visible');
-
-          if (testCount) testCount.textContent = '1/4';
-          addConsoleEntry('TEST', '✓ ASTM E1049 Rainflow cycle count verified', true);
-
-          buildTimeouts.push(setTimeout(() => {
-            if (testCount) testCount.textContent = '2/4';
-            addConsoleEntry('TEST', '✓ Paris-Erdogan fatigue boundary check [PASSED]', true);
-          }, 350));
-
-          buildTimeouts.push(setTimeout(() => {
-            if (testCount) testCount.textContent = '4/4';
-            addConsoleEntry('TEST', '✓ 111/111 unit & physics tests passed (0.42s)', true);
-          }, 700));
-
-        }, 7000));
-
-        // STAGE 6: REVIEWER APPROVED (8.4s)
-        buildTimeouts.push(setTimeout(() => {
-          setAgentRibbon('reviewer');
-          const reviewerEl = document.getElementById('wf-ribbon-reviewer');
-          if (reviewerEl) {
-            reviewerEl.classList.remove('active');
-            reviewerEl.classList.add('done');
-          }
-          if (stagePillText) stagePillText.textContent = '✓ BUILD COMPLETE · ALL AGENTS FINISHED';
-          if (bubble) bubble.textContent = 'Reviewer: Approved';
-          if (summary) summary.textContent = '✓ AeroSim digital twin assembled, verified & production-ready';
-          if (gitStatus) gitStatus.textContent = '5 files staged · clean';
-
-          const previewTag = document.getElementById('wfPreviewTag');
-          if (previewTag) {
-            previewTag.className = 'wf-tag live';
-            previewTag.textContent = '● LIVE · VERIFIED';
-          }
-
-          addConsoleEntry('REVIEWER', 'Verification approved. Twin simulation deployed.', true);
-          buildRunning = false;
-        }, 8400));
-      }
-
-      // Auto-start when section enters viewport
-      const wfSection = document.getElementById('workflow');
-      if (wfSection && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach(entry => {
-            if (entry.isIntersecting && !buildRunning) {
-              setTimeout(runBuildAnimation, 300);
-              observer.unobserve(wfSection);
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.2 });
-        observer.observe(wfSection);
-      }
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -40px 0px'
+        });
 
-      // Public replay function
-      window.replayBuildAnimation = function () {
-        clearBuildTimeouts();
-        buildRunning = false;
-        setTimeout(runBuildAnimation, 60);
-      };
+        revealTargets.forEach(el => revealObserver.observe(el));
+      } else {
+        revealTargets.forEach(el => el.classList.add('is-visible'));
+      }
     })();
-  </script>
+    </script>
 
 
 </body>
