@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -118,31 +118,31 @@
 
   <style>
     :root {
-      --bg: #090c10;
-      --bg-subtle: #0d1117;
-      --bg-panel: #121820;
-      --bg-panel-elevated: #161e28;
-      --line: #1c2533;
-      --line-highlight: #283548;
-      --text: #f0f4f8;
-      --text-secondary: #c2cdd8;
-      --muted: #8292a2;
-      --accent: #5eead4;
-      --accent-hover: #7ff2dd;
-      --accent-dim: rgba(94, 234, 212, 0.12);
-      --accent-glow: rgba(94, 234, 212, 0.25);
-      --accent-cyan: #38bdf8;
-      --accent-indigo: #818cf8;
-      --accent-amber: #fbbf24;
-      --badge-bg: rgba(94, 234, 212, 0.08);
-      --badge-border: rgba(94, 234, 212, 0.22);
+      --bg: #0B1026;
+      --bg-subtle: #0E152E;
+      --bg-panel: #111A30;
+      --bg-panel-elevated: #17223D;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-highlight: rgba(255, 255, 255, 0.18);
+      --text: #F1F5F9;
+      --text-secondary: #A3AEC2;
+      --muted: #7B89A4;
+      --accent: #B8F01E;
+      --accent-hover: #CBFB3D;
+      --accent-muted: #849D26;
+      --accent-dim: rgba(184, 240, 30, 0.12);
+      --accent-glow: rgba(184, 240, 30, 0.28);
+      --accent-sky: #BCD4F2;
+      --accent-cyan: #60A5FA;
+      --badge-bg: rgba(184, 240, 30, 0.08);
+      --badge-border: rgba(184, 240, 30, 0.28);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
       --font-display: 'Space Grotesk', -apple-system, sans-serif;
       --font-body: 'Inter', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -168,7 +168,7 @@
 
     ::selection {
       background: var(--accent);
-      color: #061a17;
+      color: #0B1026;
     }
 
     a {
@@ -209,7 +209,7 @@
       top: -60px;
       left: 20px;
       background: var(--accent);
-      color: #061a17;
+      color: #0B1026;
       padding: 10px 18px;
       border-radius: var(--radius-sm);
       font-weight: 600;
@@ -228,9 +228,9 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(9, 12, 16, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 16, 38, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
       transition: var(--transition);
     }
@@ -332,7 +332,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #061e1b;
+      color: #0B1026;
       border-color: var(--accent);
       font-weight: 600;
     }
@@ -340,7 +340,7 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      box-shadow: 0 0 20px var(--accent-glow);
+      box-shadow: 0 8px 28px rgba(184, 240, 30, 0.28);
       transform: translateY(-1px);
     }
 
@@ -351,7 +351,7 @@
     }
 
     .btn-ghost:hover {
-      background: rgba(94, 234, 212, 0.06);
+      background: rgba(184, 240, 30, 0.08);
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-1px);
@@ -444,7 +444,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(94, 234, 212, 0.06);
+      background: rgba(184, 240, 30, 0.08);
       border: 1px solid var(--badge-border);
       padding: 6px 14px;
       border-radius: 30px;
@@ -486,11 +486,11 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 6.4vw, 5rem);
+      font-size: clamp(3.1rem, 6.8vw, 5.35rem);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 24px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin-bottom: 26px;
     }
 
     .hero h1 span.gradient-text {
@@ -716,9 +716,10 @@
     }
 
     .chip:hover {
-      background: rgba(94, 234, 212, 0.08);
+      background: rgba(184, 240, 30, 0.08);
       border-color: var(--accent);
       color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* EXPERIENCE TIMELINE */
@@ -1359,7 +1360,7 @@
 
     .form-status.success {
       display: block;
-      background: rgba(94, 234, 212, 0.1);
+      background: rgba(184, 240, 30, 0.1);
       border: 1px solid var(--accent);
       color: var(--accent);
     }
@@ -1669,32 +1670,42 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-indigo));
+      background: linear-gradient(90deg, var(--accent), var(--accent-sky), var(--accent-cyan));
       transform: scaleX(0);
       transform-origin: left center;
       z-index: 200;
       pointer-events: none;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    /* Subtle editorial dot-grid atmosphere */
+    /* Subtle anodized dot-grid + fine material grain */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(130, 146, 162, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(188, 212, 242, 0.08) 1px, transparent 1px);
       background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Scrolled header polish */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scrolled floating glass header polish */
     nav.nav-scrolled {
-      background: rgba(9, 12, 16, 0.94);
+      background: rgba(11, 16, 38, 0.88);
       border-bottom-color: var(--line-highlight);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 34px rgba(3, 6, 18, 0.45);
     }
 
     /* Smooth nav link underline */
@@ -1734,16 +1745,16 @@
       transform: translateY(1px);
     }
 
-    /* Subtle ambient background glow & orbital rings in hero */
+    /* Named Two-Gel Lighting + Oversized Aerospace Turbine Subject (Charles Methodology) */
     .hero::before {
       content: '';
       position: absolute;
-      top: -140px;
-      right: -100px;
-      width: 680px;
-      height: 680px;
+      top: -160px;
+      right: -120px;
+      width: 760px;
+      height: 760px;
       background:
-        radial-gradient(circle at 45% 45%, rgba(94, 234, 212, 0.10) 0%, rgba(56, 189, 248, 0.04) 42%, transparent 72%);
+        radial-gradient(circle at 48% 48%, rgba(184, 240, 30, 0.14) 0%, rgba(184, 240, 30, 0.045) 38%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       animation: ambientFloat 14s ease-in-out infinite alternate;
@@ -1752,68 +1763,48 @@
     .hero::after {
       content: '';
       position: absolute;
-      bottom: -180px;
+      bottom: -200px;
       left: -140px;
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.055) 0%, transparent 68%);
+      width: 580px;
+      height: 580px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.08) 0%, transparent 68%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .hero-orbit {
+    /* Oversized subject, cropped by right & top/bottom edges */
+    .hero-turbine-subject {
       position: absolute;
-      right: -120px;
+      right: -210px;
       top: 50%;
-      width: 640px;
-      height: 640px;
+      width: 820px;
+      height: 820px;
       transform: translateY(-50%);
       pointer-events: none;
       z-index: 1;
-      opacity: 0.42;
+      opacity: 0.58;
+      will-change: transform;
     }
 
-    .hero-orbit-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(94, 234, 212, 0.16);
-      animation: orbitSpin 48s linear infinite;
+    .turbine-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
 
-    .hero-orbit-ring.ring-2 {
-      inset: 76px;
-      border-style: solid;
-      border-color: rgba(56, 189, 248, 0.11);
-      animation-direction: reverse;
-      animation-duration: 34s;
+    .turbine-rotor-outer {
+      transform-origin: 410px 410px;
+      animation: orbitSpin 64s linear infinite;
     }
 
-    .hero-orbit-ring.ring-3 {
-      inset: 165px;
-      border-style: dotted;
-      border-color: rgba(94, 234, 212, 0.22);
-      animation-duration: 24s;
+    .turbine-rotor-mid {
+      transform-origin: 410px 410px;
+      animation: orbitSpin 42s linear infinite reverse;
     }
 
-    .hero-orbit-ring::after {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      transform: translateX(-50%);
-    }
-
-    .hero-orbit-ring.ring-2::after {
-      background: var(--accent-cyan);
-      box-shadow: 0 0 12px var(--accent-cyan);
-      top: auto;
-      bottom: -3px;
+    .turbine-rotor-core {
+      transform-origin: 410px 410px;
+      animation: orbitSpin 26s linear infinite;
     }
 
     @keyframes orbitSpin {
@@ -1988,7 +1979,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.08), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 240, 30, 0.075), transparent 60%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -2002,6 +1993,24 @@
       opacity: 1;
     }
 
+    /* Project image mask reveal on scroll */
+    html.js-anim .project-card[data-reveal] .project-visual img {
+      clip-path: inset(0 0 100% 0);
+      transform: scale(1.06);
+      transition:
+        clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--reveal-delay, 0ms) + 120ms),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--reveal-delay, 0ms) + 120ms);
+    }
+
+    html.js-anim .project-card[data-reveal].is-visible .project-visual img {
+      clip-path: inset(0 0 0% 0);
+      transform: scale(1);
+    }
+
+    html.js-anim .project-card[data-reveal].is-visible:hover .project-visual img {
+      transform: scale(1.03);
+    }
+
     /* AeroSim Telemetry HUD Overlay (Project 01 Visual) */
     .aerosim-telemetry-hud {
       position: absolute;
@@ -2009,12 +2018,16 @@
       right: 14px;
       bottom: 14px;
       z-index: 3;
-      background: rgba(9, 12, 16, 0.82);
-      border: 1px solid rgba(94, 234, 212, 0.24);
+      background: rgba(11, 16, 38, 0.86);
+      background-image:
+        linear-gradient(rgba(188, 212, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(188, 212, 242, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(184, 240, 30, 0.28);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -2028,7 +2041,7 @@
       font-family: var(--font-mono);
       font-size: 10.5px;
       letter-spacing: 0.06em;
-      color: var(--text-secondary);
+      color: var(--accent-sky);
       text-transform: uppercase;
     }
 
@@ -2058,7 +2071,7 @@
     .telemetry-wave-path {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 1.6;
+      stroke-width: 1.65;
       stroke-linecap: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
@@ -2066,7 +2079,7 @@
     }
 
     .telemetry-wave-path.secondary {
-      stroke: var(--accent-cyan);
+      stroke: var(--accent-sky);
       stroke-width: 1.1;
       opacity: 0.65;
       animation-duration: 4.2s;
@@ -2099,7 +2112,7 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background: linear-gradient(180deg, var(--accent), var(--accent-cyan));
+      background: linear-gradient(180deg, var(--accent), var(--accent-sky));
       transform: scaleY(var(--timeline-progress, 0));
       transform-origin: top center;
       transition: transform 0.12s linear;
@@ -2115,24 +2128,34 @@
     .education-card:hover,
     .contact-method-card:hover,
     .timeline-card:hover {
-      border-color: rgba(94, 234, 212, 0.30);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      border-color: rgba(184, 240, 30, 0.32);
+      box-shadow: 0 16px 40px rgba(3, 6, 18, 0.42);
+    }
+
+    @media (max-width: 960px) {
+      .hero-turbine-subject {
+        width: 580px;
+        height: 580px;
+        right: -190px;
+        opacity: 0.38;
+      }
     }
 
     @media (max-width: 768px) {
-      .hero-orbit {
-        width: 360px;
-        height: 360px;
-        right: -120px;
+      .hero-turbine-subject {
+        width: 440px;
+        height: 440px;
+        right: -170px;
+        top: 34%;
         opacity: 0.28;
       }
-      .hero-orbit-ring.ring-2 { inset: 46px; }
-      .hero-orbit-ring.ring-3 { inset: 96px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .hero::before,
-      .hero-orbit-ring,
+      .turbine-rotor-outer,
+      .turbine-rotor-mid,
+      .turbine-rotor-core,
       .telemetry-wave-path,
       .telemetry-hud-dot {
         animation: none !important;
@@ -2142,10 +2165,12 @@
         stroke-dashoffset: 0 !important;
       }
 
-      html.js-anim [data-reveal] {
+      html.js-anim [data-reveal],
+      html.js-anim .project-card[data-reveal] .project-visual img {
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
+        clip-path: none !important;
         transition: none !important;
       }
     }
@@ -2223,10 +2248,50 @@
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
-      <div class="hero-orbit" aria-hidden="true">
-        <div class="hero-orbit-ring"></div>
-        <div class="hero-orbit-ring ring-2"></div>
-        <div class="hero-orbit-ring ring-3"></div>
+      <div class="hero-turbine-subject" aria-hidden="true">
+        <svg class="turbine-svg" viewBox="0 0 820 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="turbineGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#B8F01E" stop-opacity="0.34"/>
+              <stop offset="38%" stop-color="#B8F01E" stop-opacity="0.09"/>
+              <stop offset="72%" stop-color="#60A5FA" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#0B1026" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="bladeLime" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B8F01E" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#BCD4F2" stop-opacity="0.12"/>
+            </linearGradient>
+          </defs>
+          <circle cx="410" cy="410" r="395" fill="url(#turbineGlow)"/>
+          <!-- Outer precision coordinate ring -->
+          <g class="turbine-rotor-outer">
+            <circle cx="410" cy="410" r="372" stroke="rgba(188,212,242,0.16)" stroke-width="1" stroke-dasharray="6 10"/>
+            <circle cx="410" cy="410" r="336" stroke="rgba(184,240,30,0.22)" stroke-width="1"/>
+            <circle cx="410" cy="38" r="4.5" fill="#B8F01E"/>
+            <circle cx="746" cy="410" r="3.5" fill="#BCD4F2"/>
+            <line x1="410" y1="22" x2="410" y2="54" stroke="#B8F01E" stroke-width="1.5"/>
+            <line x1="410" y1="766" x2="410" y2="798" stroke="rgba(188,212,242,0.4)" stroke-width="1.5"/>
+          </g>
+          <!-- Swept aerospace turbine blades -->
+          <g class="turbine-rotor-mid">
+            <circle cx="410" cy="410" r="264" stroke="rgba(184,240,30,0.24)" stroke-width="1.2" stroke-dasharray="28 14"/>
+            <path d="M410 410 C455 280, 560 190, 668 180 C580 250, 495 325, 410 410 Z" fill="url(#bladeLime)" opacity="0.34"/>
+            <path d="M410 410 C540 455, 630 560, 640 668 C570 580, 495 495, 410 410 Z" fill="url(#bladeLime)" opacity="0.28"/>
+            <path d="M410 410 C365 540, 260 630, 152 640 C240 570, 325 495, 410 410 Z" fill="url(#bladeLime)" opacity="0.34"/>
+            <path d="M410 410 C280 365, 190 260, 180 152 C250 240, 325 325, 410 410 Z" fill="url(#bladeLime)" opacity="0.28"/>
+            <path d="M410 410 C380 265, 425 145, 515 78 C472 178, 442 288, 410 410 Z" stroke="rgba(184,240,30,0.45)" stroke-width="1"/>
+            <path d="M410 410 C555 380, 675 425, 742 515 C642 472, 532 442, 410 410 Z" stroke="rgba(188,212,242,0.3)" stroke-width="1"/>
+            <path d="M410 410 C440 555, 395 675, 305 742 C348 642, 378 532, 410 410 Z" stroke="rgba(184,240,30,0.45)" stroke-width="1"/>
+            <path d="M410 410 C265 440, 145 395, 78 305 C178 348, 288 378, 410 410 Z" stroke="rgba(188,212,242,0.3)" stroke-width="1"/>
+          </g>
+          <!-- Inner sensor core -->
+          <g class="turbine-rotor-core">
+            <circle cx="410" cy="410" r="142" stroke="rgba(184,240,30,0.5)" stroke-width="1.2" stroke-dasharray="4 8"/>
+            <circle cx="410" cy="410" r="88" stroke="rgba(188,212,242,0.35)" stroke-width="1"/>
+            <circle cx="410" cy="410" r="24" fill="rgba(184,240,30,0.18)" stroke="#B8F01E" stroke-width="1.5"/>
+            <circle cx="410" cy="410" r="6" fill="#B8F01E"/>
+          </g>
+        </svg>
       </div>
       <canvas id="graph" role="img"
         aria-label="Interactive graph traversal algorithm visualization running in real time"></canvas>
@@ -3458,7 +3523,7 @@
           const A = nodes[a], B = nodes[b];
           if (!A || !B) return;
           const lit = activeSet.has(a) && activeSet.has(b);
-          ctx.strokeStyle = lit ? 'rgba(94, 234, 212, 0.45)' : 'rgba(130, 146, 162, 0.12)';
+          ctx.strokeStyle = lit ? 'rgba(184, 240, 30, 0.48)' : 'rgba(163, 174, 194, 0.12)';
           ctx.lineWidth = lit ? 1.4 : 1;
           ctx.beginPath();
           ctx.moveTo(A.x, A.y);
@@ -3477,7 +3542,7 @@
             if (dist < 170) {
               nearPointer = true;
               const alpha = (1 - dist / 170) * 0.35;
-              ctx.strokeStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(188, 212, 242, ' + alpha.toFixed(3) + ')';
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
@@ -3488,18 +3553,18 @@
 
           ctx.beginPath();
           ctx.arc(n.x, n.y, lit ? 4.5 : (nearPointer ? 4 : 3), 0, Math.PI * 2);
-          ctx.fillStyle = lit ? '#5eead4' : (nearPointer ? '#38bdf8' : 'rgba(130, 146, 162, 0.45)');
+          ctx.fillStyle = lit ? '#B8F01E' : (nearPointer ? '#BCD4F2' : 'rgba(163, 174, 194, 0.45)');
           ctx.fill();
 
           if (lit || nearPointer) {
-            ctx.shadowColor = lit ? '#5eead4' : '#38bdf8';
+            ctx.shadowColor = lit ? '#B8F01E' : '#BCD4F2';
             ctx.shadowBlur = 8;
             ctx.fill();
             ctx.shadowBlur = 0;
           }
 
           ctx.font = '11px "JetBrains Mono", monospace';
-          ctx.fillStyle = (lit || nearPointer) ? 'rgba(240, 244, 248, 0.9)' : 'rgba(130, 146, 162, 0.35)';
+          ctx.fillStyle = (lit || nearPointer) ? 'rgba(241, 245, 249, 0.92)' : 'rgba(163, 174, 194, 0.36)';
           ctx.fillText(n.label, n.x + 8, n.y - 8);
         });
 
@@ -3850,7 +3915,7 @@
       const nav = document.querySelector('nav');
       const scrollProgress = document.getElementById('scrollProgress');
       const heroSection = document.querySelector('.hero');
-      const heroOrbit = document.querySelector('.hero-orbit');
+      const heroTurbine = document.querySelector('.hero-turbine-subject');
       const graphCanvas = document.getElementById('graph');
       const timeline = document.querySelector('.timeline');
 
@@ -3873,8 +3938,8 @@
         if (window.innerWidth >= 768 && heroSection) {
           const heroH = heroSection.offsetHeight || 800;
           const clampedY = Math.min(y, heroH);
-          if (heroOrbit) {
-            heroOrbit.style.transform = 'translateY(calc(-50% + ' + (clampedY * 0.14).toFixed(1) + 'px))';
+          if (heroTurbine) {
+            heroTurbine.style.transform = 'translateY(calc(-50% + ' + (clampedY * 0.14).toFixed(1) + 'px))';
           }
           if (graphCanvas) {
             graphCanvas.style.transform = 'translate3d(0, ' + (clampedY * 0.08).toFixed(1) + 'px, 0)';
@@ -3899,6 +3964,21 @@
       updateScrollEffects();
 
       if (prefersReducedMotion) return;
+
+      // Subtle magnetic button micro-interaction (desktop pointer only)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.btn-primary, .nav-actions .btn').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+            const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+            btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
 
       // Interactive cursor spotlight on desktop cards
       document.querySelectorAll('.skill-category, .project-card, .achievement-card, .repo-card').forEach(card => {
